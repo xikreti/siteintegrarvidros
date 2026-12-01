@@ -1,0 +1,33 @@
+name: Verificar site
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Tipos e build estático
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: node --check public/experiencia/landing.js
+      - run: npm run build
+      - name: Verificar arquivos exportados
+        run: |
+          test -s out/index.html
+          test -s out/servicos/index.html
+          test -s out/sobre/index.html
+          test -s out/contato/index.html
+          test -s out/experiencia/index.html
+          test -s out/experiencia/landing.js
+          test -s out/404.html

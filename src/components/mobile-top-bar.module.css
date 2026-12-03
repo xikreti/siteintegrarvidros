@@ -1,0 +1,138 @@
+.wrapper {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: calc(0.75rem + env(safe-area-inset-top, 0px));
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  padding-inline: 0.75rem;
+  pointer-events: none;
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease;
+}
+
+.hidden {
+  transform: translateY(calc(-100% - 1.5rem));
+  opacity: 0;
+}
+
+.hidden .bar {
+  pointer-events: none;
+}
+
+.bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: min(100%, 23.5rem);
+  padding: 0.375rem 0.375rem 0.375rem 0.85rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(8, 34, 40, 0.76) 0%, rgba(4, 20, 25, 0.88) 100%);
+  border: 1px solid rgba(227, 255, 247, 0.16);
+  box-shadow:
+    0 16px 38px rgba(4, 20, 25, 0.38),
+    0 2px 8px rgba(4, 20, 25, 0.24),
+    inset 0 1px 0 rgba(227, 255, 247, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  color: #ffffff;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.brand img {
+  width: 2rem;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  min-width: 0;
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+}
+
+.wordmark strong {
+  font-size: 0.92rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.wordmark small {
+  margin-top: 0.18rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  color: rgba(227, 255, 247, 0.72);
+  white-space: nowrap;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 2.65rem;
+  padding: 0 1rem;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  color: #ffffff;
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  background: linear-gradient(135deg, #00acc1 0%, #00748c 100%);
+  box-shadow:
+    0 6px 20px rgba(0, 168, 190, 0.45),
+    0 0 0 1px rgba(153, 245, 233, 0.28),
+    inset 0 1px 1px rgba(227, 255, 247, 0.45);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms ease;
+}
+
+.cta:active {
+  transform: scale(0.94);
+}
+
+.ctaShort {
+  display: none;
+}
+
+@media (max-width: 359px) {
+  .ctaLong {
+    display: none;
+  }
+
+  .ctaShort {
+    display: inline;
+  }
+}
+
+@media (min-width: 768px) {
+  .wrapper {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper,
+  .cta {
+    transition: none;
+  }
+}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Footer, Header } from "@/components/shell";
 import styles from "@/components/page.module.css";
 import { company } from "@/content/company";
+import { BRAND_MEDIA } from "@/content/media";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -13,8 +14,8 @@ export const metadata: Metadata = {
   title: `Página não encontrada | ${company.shortName}`,
   robots: { index: false, follow: false },
   icons: {
-    icon: "/icone.png",
-    apple: "/icone.png",
+    icon: BRAND_MEDIA.icon.src,
+    apple: BRAND_MEDIA.icon.src,
   },
 };
 

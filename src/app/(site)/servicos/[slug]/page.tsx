@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { QuoteBand } from "@/components/quote-band";
 import { QuoteLink } from "@/components/quote-link";
+import { SERVICE_MEDIA } from "@/content/media";
 import { getRelatedServices, getServiceBySlug, services } from "@/content/services";
 import {
   buildBreadcrumbSchema,
@@ -28,7 +29,20 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = getServiceBySlug(slug);
   if (!service) return {};
-  return pageMetadata(service.metaTitle, service.metaDescription, `/servicos/${service.slug}/`);
+  const media = SERVICE_MEDIA[service.slug as keyof typeof SERVICE_MEDIA];
+  return pageMetadata(
+    service.metaTitle,
+    service.metaDescription,
+    `/servicos/${service.slug}/`,
+    media
+      ? {
+          ogImage: media.src,
+          ogImageWidth: media.width,
+          ogImageHeight: media.height,
+          ogImageAlt: media.alt,
+        }
+      : undefined
+  );
 }
 
 export default async function ServiceDetailPage({
@@ -49,7 +63,12 @@ export default async function ServiceDetailPage({
   ] as const;
 
   const schema = buildGraph([
-    buildWebPageSchema({ path, name: service.metaTitle, description: service.metaDescription }),
+    buildWebPageSchema({
+      path,
+      name: service.metaTitle,
+      description: service.metaDescription,
+      primaryImage: SERVICE_MEDIA[service.slug as keyof typeof SERVICE_MEDIA],
+    }),
     buildBreadcrumbSchema(breadcrumbs),
     buildServiceSchema(service),
     ...(service.faqs.length ? [buildFaqSchema(service.faqs)] : []),

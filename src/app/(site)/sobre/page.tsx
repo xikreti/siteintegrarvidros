@@ -4,6 +4,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { QuoteBand } from "@/components/quote-band";
 import { company, formattedAddress } from "@/content/company";
+import { BRAND_MEDIA } from "@/content/media";
 import { buildBreadcrumbSchema, buildGraph, buildWebPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/site";
 import styles from "@/components/page.module.css";
@@ -69,7 +70,7 @@ export default function About() {
 
         <aside className={styles.factsCard} aria-label="Informações oficiais da empresa">
           <div className={styles.brandPanel} style={{ marginBottom: "1.25rem", minHeight: "10rem" }}>
-            <Image src="/marca.png" width={200} height={144} alt={`Logotipo ${company.name}`} />
+            <Image src={BRAND_MEDIA.logo.src} width={200} height={144} alt={BRAND_MEDIA.logo.alt} />
           </div>
           <h3>Identificação institucional</h3>
           <dl className={styles.factsList}>

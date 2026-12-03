@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { AnalyticsScripts } from "@/components/analytics-scripts";
 import { JsonLd } from "@/components/json-ld";
 import { company } from "@/content/company";
+import { BRAND_MEDIA } from "@/content/media";
 import { buildGlobalGraph } from "@/lib/schema";
 import "./home.css";
 
@@ -43,8 +44,8 @@ export const metadata: Metadata = {
   description:
     "Fabricação e instalação de esquadrias de alumínio, pele de vidro, portas em ACM e guarda-corpos. Soluções sob medida em Divinópolis/MG desde 2011.",
   icons: {
-    icon: "/icone.png",
-    apple: "/icone.png",
+    icon: BRAND_MEDIA.icon.src,
+    apple: BRAND_MEDIA.icon.src,
   },
 };
 

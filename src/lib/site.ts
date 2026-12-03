@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { company, whatsappLink } from "@/content/company";
+import { BRAND_MEDIA } from "@/content/media";
 import { projects } from "@/content/projects";
 import { services } from "@/content/services";
 
@@ -54,12 +55,22 @@ export function pageMetadata(
   title: string,
   description: string,
   path: string,
-  options?: { hidden?: boolean; absoluteTitle?: boolean; ogImage?: string }
+  options?: {
+    hidden?: boolean;
+    absoluteTitle?: boolean;
+    ogImage?: string;
+    ogImageWidth?: number;
+    ogImageHeight?: number;
+    ogImageAlt?: string;
+  }
 ): Metadata {
   const hidden = options?.hidden ?? false;
   const index = isPublic && !hidden;
   const canonicalUrl = absoluteUrl(path);
-  const ogImagePath = options?.ogImage ?? "/compartilhamento.png";
+  const ogImagePath = options?.ogImage ?? BRAND_MEDIA.ogDefault.src;
+  const ogImageWidth = options?.ogImageWidth ?? BRAND_MEDIA.ogDefault.width;
+  const ogImageHeight = options?.ogImageHeight ?? BRAND_MEDIA.ogDefault.height;
+  const ogImageAlt = options?.ogImageAlt ?? BRAND_MEDIA.ogDefault.alt;
   const resolvedTitle = path === "/" || options?.absoluteTitle ? { absolute: title } : title;
 
   return {
@@ -91,9 +102,9 @@ export function pageMetadata(
       images: [
         {
           url: ogImagePath,
-          width: 1200,
-          height: 630,
-          alt: `${company.name} — ${company.primaryCity}`,
+          width: ogImageWidth,
+          height: ogImageHeight,
+          alt: ogImageAlt,
         },
       ],
     },

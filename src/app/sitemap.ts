@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { company } from "@/content/company";
+import { HOME_MEDIA, SERVICE_MEDIA } from "@/content/media";
 import { projects } from "@/content/projects";
 import { services } from "@/content/services";
 import { absoluteUrl, isPublic } from "@/lib/site";
@@ -11,12 +12,15 @@ const STATIC_LAST_MODIFIED = "2026-12-02";
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!isPublic || !company.officialUrl) return [];
 
+  const homeImages = Object.values(HOME_MEDIA).map((media) => absoluteUrl(media.src));
+
   const corePages: MetadataRoute.Sitemap = [
     {
       url: absoluteUrl("/"),
       lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 1,
+      images: homeImages,
     },
     {
       url: absoluteUrl("/servicos/"),
@@ -50,12 +54,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const servicePages: MetadataRoute.Sitemap = services.map((service) => ({
-    url: absoluteUrl(`/servicos/${service.slug}/`),
-    lastModified: service.lastModified,
-    changeFrequency: "monthly",
-    priority: 0.85,
-  }));
+  const servicePages: MetadataRoute.Sitemap = services.map((service) => {
+    const media = SERVICE_MEDIA[service.slug as keyof typeof SERVICE_MEDIA];
+    return {
+      url: absoluteUrl(`/servicos/${service.slug}/`),
+      lastModified: service.lastModified,
+      changeFrequency: "monthly",
+      priority: 0.85,
+      ...(media ? { images: [absoluteUrl(media.src)] } : {}),
+    };
+  });
 
   const projectPages: MetadataRoute.Sitemap = projects.length
     ? [

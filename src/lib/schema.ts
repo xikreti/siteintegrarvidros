@@ -1,10 +1,24 @@
 import { company } from "@/content/company";
 import type { FaqItem } from "@/content/faq";
+import { BRAND_MEDIA, HOME_MEDIA, SERVICE_MEDIA, type MediaAsset } from "@/content/media";
 import { services, type Service } from "@/content/services";
 import { absoluteUrl } from "@/lib/site";
 
 export const ORGANIZATION_ID = `${company.officialUrl}/#organization`;
 export const WEBSITE_ID = `${company.officialUrl}/#website`;
+
+export function buildImageObject(media: MediaAsset, id?: string): Record<string, unknown> {
+  const url = absoluteUrl(media.src);
+  return {
+    "@type": "ImageObject",
+    ...(id ? { "@id": id } : {}),
+    url,
+    contentUrl: url,
+    width: media.width,
+    height: media.height,
+    caption: media.caption,
+  };
+}
 
 export interface BreadcrumbItem {
   name: string;
@@ -23,20 +37,8 @@ export function buildOrganizationSchema(): Record<string, unknown> {
     legalName: company.legalName,
     description: `${company.positioning}. ${company.mainActivity}, localizada em ${company.address.addressLocality}, ${company.address.addressRegionName}, atuando desde ${company.foundingYear}.`,
     url: `${company.officialUrl}/`,
-    logo: {
-      "@type": "ImageObject",
-      "@id": `${company.officialUrl}/#logo`,
-      url: absoluteUrl("/marca.png"),
-      width: 260,
-      height: 187,
-      caption: company.name,
-    },
-    image: {
-      "@type": "ImageObject",
-      url: absoluteUrl("/compartilhamento.png"),
-      width: 1200,
-      height: 630,
-    },
+    logo: buildImageObject(BRAND_MEDIA.logo, `${company.officialUrl}/#logo`),
+    image: buildImageObject(BRAND_MEDIA.ogDefault),
     telephone: company.phone,
     ...(company.email ? { email: company.email } : {}),
     foundingDate: company.foundingDate,
@@ -125,6 +127,7 @@ export function buildWebPageSchema(params: {
   name: string;
   description: string;
   type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  primaryImage?: MediaAsset;
 }): Record<string, unknown> {
   const url = absoluteUrl(params.path);
   return {
@@ -136,11 +139,14 @@ export function buildWebPageSchema(params: {
     inLanguage: "pt-BR",
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": ORGANIZATION_ID },
+    ...(params.primaryImage ? { primaryImageOfPage: buildImageObject(params.primaryImage) } : {}),
   };
 }
 
 export function buildServiceSchema(service: Service): Record<string, unknown> {
   const url = absoluteUrl(`/servicos/${service.slug}/`);
+  const media =
+    SERVICE_MEDIA[service.slug as keyof typeof SERVICE_MEDIA] ?? HOME_MEDIA.heroSlide1;
   return {
     "@type": "Service",
     "@id": `${url}#service`,
@@ -153,7 +159,7 @@ export function buildServiceSchema(service: Service): Record<string, unknown> {
       "@type": "State",
       name: company.address.addressRegionName,
     },
-    image: absoluteUrl("/compartilhamento.png"),
+    image: buildImageObject(media),
   };
 }
 

@@ -80,25 +80,6 @@ export default function HomePage() {
       <JsonLd data={homeSchema} />
       <HomeInteractions />
 
-      {/* Loading screen */}
-      <div
-        id="loader"
-        className="fixed inset-0 z-[150] flex flex-col items-center justify-center bg-[#062e34] text-white transition-all duration-1000 ease-out"
-        aria-hidden="true"
-      >
-        <div className="overflow-hidden">
-          <p
-            id="loaderWord"
-            className="translate-y-full text-2xl font-medium tracking-[-0.04em] text-[#e3fff7] transition-transform duration-700 ease-out sm:text-3xl"
-          >
-            INTEGRAR
-          </p>
-        </div>
-        <div className="mt-4 h-px w-40 overflow-hidden bg-[#437075]/50">
-          <div id="loaderRule" className="h-full w-0 bg-[#99f5e9] transition-[width] duration-[1200ms] ease-out" />
-        </div>
-      </div>
-
       {/* Custom cursor */}
       <div
         id="cursor"
@@ -107,8 +88,8 @@ export default function HomePage() {
       />
 
       {/* Navigation */}
-      <header id="nav" className="nav-on-hero fixed inset-x-0 top-0 z-50 border-b border-transparent transition-all duration-500">
-        <nav className="mx-auto flex h-[4.875rem] w-[91.5vw] items-center justify-between" aria-label="Navegação principal">
+      <header id="nav" className="nav-on-hero fixed inset-x-0 top-0 z-50 hidden border-b border-transparent transition-all duration-500 md:block">
+        <nav className="mx-auto flex h-[4rem] w-[91.5vw] items-center justify-center md:h-[4.875rem] md:justify-between" aria-label="Navegação principal">
           <a href="#home" className="interactive flex items-center gap-3" aria-label="Integrar Vidros e Esquadrias, início">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={BRAND_MEDIA.logo.src} width={38} height={27} alt="" className="h-7 w-auto" />
@@ -149,74 +130,18 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="hidden items-center gap-2.5 md:flex">
             <Link
               href="/contato/"
               className="interactive group flex items-center gap-3 rounded-full bg-[#06454d] py-1.5 pl-4 pr-1.5 text-xs font-medium uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#062e34] sm:pl-5"
             >
-              <span className="hidden sm:inline">Solicitar orçamento</span>
-              <span className="sm:hidden">Orçamento</span>
+              <span>Solicitar orçamento</span>
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#99f5e9] text-[#062e34]">
                 <HomeIcon name="arrow-right-up" size={18} className="transition-transform duration-300 group-hover:rotate-45" />
               </span>
             </Link>
-
-            <button
-              id="mobileMenuBtn"
-              type="button"
-              className="nav-mobile-btn flex h-11 w-11 items-center justify-center rounded-full border border-[#71978d] bg-[#f5f5f2]/85 text-[#06454d] backdrop-blur-md transition-colors duration-300 md:hidden"
-              aria-expanded="false"
-              aria-controls="mobileMenu"
-              aria-label="Abrir menu"
-            >
-              <span id="mobileIconOpen" className="inline-flex">
-                <HomeIcon name="hamburger" size={20} />
-              </span>
-              <span id="mobileIconClose" className="hidden">
-                <HomeIcon name="close-circle" size={20} />
-              </span>
-            </button>
           </div>
         </nav>
-
-        {/* Navegação móvel responsiva */}
-        <div
-          id="mobileMenu"
-          className="hidden border-t border-[#ccd8d2] bg-[#f5f5f2]/95 px-[4.25vw] py-6 backdrop-blur-xl md:hidden"
-        >
-          <div className="flex flex-col gap-5">
-            <Link
-              href="/servicos/"
-              className="mobile-nav-link text-xs font-medium uppercase tracking-[0.13rem] text-[#405654] transition-colors hover:text-[#06454d]"
-            >
-              Serviços
-            </Link>
-            <Link
-              href="/sobre/"
-              className="mobile-nav-link text-xs font-medium uppercase tracking-[0.13rem] text-[#405654] transition-colors hover:text-[#06454d]"
-            >
-              Sobre
-            </Link>
-            <Link
-              href="/perguntas-frequentes/"
-              className="mobile-nav-link text-xs font-medium uppercase tracking-[0.13rem] text-[#405654] transition-colors hover:text-[#06454d]"
-            >
-              Perguntas frequentes
-            </Link>
-            <Link
-              href="/contato/"
-              className="mobile-nav-link text-xs font-medium uppercase tracking-[0.13rem] text-[#405654] transition-colors hover:text-[#06454d]"
-            >
-              Contato
-            </Link>
-            <Link
-              href="/contato/"
-              className="mobile-nav-link text-xs font-semibold uppercase tracking-[0.13rem] text-[#06454d]"
-            >
-              Solicitar orçamento
-            </Link>
-          </div>
-        </div>
       </header>
 
       <main>
@@ -1223,7 +1148,7 @@ export default function HomePage() {
       </main>
 
       {/* Footer com NAP verificado */}
-      <footer className="overflow-hidden bg-[#04242a] px-[4.25vw] pb-8 pt-20 text-white">
+      <footer className="overflow-hidden bg-[#04242a] px-[4.25vw] pb-[calc(6.5rem+env(safe-area-inset-bottom,0px))] pt-20 text-white md:pb-8">
         <div className="grid gap-14 border-b border-[#437075]/50 pb-16 md:grid-cols-2 lg:grid-cols-4">
           <div className="md:col-span-2">
             <p className="max-w-md text-2xl leading-snug tracking-[-0.035em] text-[#e3fff7]">
@@ -1308,7 +1233,7 @@ export default function HomePage() {
         aria-label="Voltar ao topo"
         aria-hidden="true"
         tabIndex={-1}
-        className="interactive pointer-events-none fixed bottom-6 right-6 z-40 flex h-12 w-12 translate-y-4 items-center justify-center rounded-full border border-[#99f5e9]/45 bg-[#062e34]/90 text-[#99f5e9] opacity-0 shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#99f5e9] hover:bg-[#06454d] hover:text-white"
+        className="interactive pointer-events-none fixed bottom-[calc(5.85rem+env(safe-area-inset-bottom,0px))] right-4 z-40 flex h-11 w-11 translate-y-4 items-center justify-center rounded-full border border-[#99f5e9]/45 bg-[#062e34]/92 text-[#99f5e9] opacity-0 shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#99f5e9] hover:bg-[#06454d] hover:text-white md:bottom-6 md:right-6 md:h-12 md:w-12"
       >
         <HomeIcon name="arrow-up" size={20} />
       </button>

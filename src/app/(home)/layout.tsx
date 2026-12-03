@@ -3,6 +3,7 @@ import { DM_Sans, Fraunces, Instrument_Serif } from "next/font/google";
 import type { ReactNode } from "react";
 import { AnalyticsScripts } from "@/components/analytics-scripts";
 import { JsonLd } from "@/components/json-ld";
+import { MobileAppChrome } from "@/components/mobile-app-chrome";
 import { company } from "@/content/company";
 import { BRAND_MEDIA } from "@/content/media";
 import { buildGlobalGraph } from "@/lib/schema";
@@ -33,6 +34,7 @@ const fraunces = Fraunces({
 
 export const viewport: Viewport = {
   themeColor: "#06454d",
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
@@ -56,6 +58,7 @@ export default function HomeRootLayout({ children }: { children: ReactNode }) {
         <JsonLd data={buildGlobalGraph()} />
         <AnalyticsScripts />
         {children}
+        <MobileAppChrome />
       </body>
     </html>
   );

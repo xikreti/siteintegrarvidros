@@ -14,8 +14,6 @@ export function HomeInteractions() {
     let lenis: Lenis | null = null;
     let lenisTickerFn: ((t: number) => void) | null = null;
     let particlesRafId = 0;
-    let loaderHideTimer: number | null = null;
-    let loaderRemoveTimer: number | null = null;
     let refreshTimer: number | null = null;
     let idleTimer: number | null = null;
     let flyST: ScrollTrigger | null = null;
@@ -23,33 +21,7 @@ export function HomeInteractions() {
 
     const observers: IntersectionObserver[] = [];
 
-    /* 1. Loading screen */
-    function dismissLoader() {
-      const loader = document.getElementById("loader");
-      const word = document.getElementById("loaderWord");
-      const rule = document.getElementById("loaderRule");
-
-      if (!loader) return;
-
-      requestAnimationFrame(() => {
-        if (word) word.style.transform = "translateY(0)";
-        if (rule) rule.style.width = "100%";
-      });
-
-      loaderHideTimer = window.setTimeout(() => {
-        loader.style.transform = "translateY(-100%)";
-        loader.style.opacity = "0";
-        loaderRemoveTimer = window.setTimeout(() => loader.remove(), 1000);
-      }, reduceMotion ? 100 : 1200);
-    }
-
-    if (document.readyState === "complete") {
-      dismissLoader();
-    } else {
-      window.addEventListener("load", dismissLoader, { once: true, signal });
-    }
-
-    /* 2. Adaptive header contrast + Section 2 parallax */
+    /* 1. Adaptive header contrast + Section 2 parallax */
     const nav = document.getElementById("nav");
     const homeWrap = document.getElementById("home");
     const introSection = document.getElementById("intro");
@@ -95,43 +67,7 @@ export function HomeInteractions() {
     window.addEventListener("scroll", updateNav, { passive: true, signal });
     window.addEventListener("resize", updateNav, { passive: true, signal });
 
-    /* 3. Responsive mobile navigation */
-    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-    const mobileMenu = document.getElementById("mobileMenu");
-    const mobileIconOpen = document.getElementById("mobileIconOpen");
-    const mobileIconClose = document.getElementById("mobileIconClose");
-
-    function closeMobileMenu() {
-      if (!mobileMenu || !mobileMenuBtn) return;
-      mobileMenu.classList.add("hidden");
-      mobileMenuBtn.setAttribute("aria-expanded", "false");
-      mobileIconOpen?.classList.remove("hidden");
-      mobileIconClose?.classList.add("hidden");
-    }
-
-    if (mobileMenuBtn && mobileMenu) {
-      mobileMenuBtn.addEventListener(
-        "click",
-        () => {
-          const isOpen = mobileMenuBtn.getAttribute("aria-expanded") === "true";
-          if (isOpen) {
-            closeMobileMenu();
-          } else {
-            mobileMenu.classList.remove("hidden");
-            mobileMenuBtn.setAttribute("aria-expanded", "true");
-            mobileIconOpen?.classList.add("hidden");
-            mobileIconClose?.classList.remove("hidden");
-          }
-        },
-        { signal },
-      );
-
-      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
-        link.addEventListener("click", closeMobileMenu, { signal });
-      });
-    }
-
-    /* 4. Hybrid scroll + looping automatic hero slider */
+    /* 3. Hybrid scroll + looping automatic hero slider */
     const flyEl = document.getElementById("fly");
     if (flyEl) {
       gsap.registerPlugin(ScrollTrigger);
@@ -191,12 +127,6 @@ export function HomeInteractions() {
         gsap.set("#L0", { opacity: 1, scale: 1.04 });
         gsap.set("#S0", { opacity: 1, y: 0 });
         setActiveSlide(0);
-
-        gsap.from("#S0 .fly-eyebrow", { opacity: 0, y: 18, duration: 0.9, delay: 0.25, ease: "power3.out" });
-        gsap.from("#S0 .fly-title", { opacity: 0, y: 32, duration: 1.1, delay: 0.35, ease: "power3.out" });
-        gsap.from("#S0 .fly-desc", { opacity: 0, y: 24, duration: 1.0, delay: 0.5, ease: "power3.out" });
-        gsap.from("#S0 .fly-actions", { opacity: 0, y: 18, duration: 0.9, delay: 0.65, ease: "power3.out" });
-        gsap.fromTo(".scrollcue", { opacity: 0 }, { opacity: 1, duration: 0.9, delay: 0.7 });
 
         const tl = gsap.timeline({
           paused: true,
@@ -799,8 +729,6 @@ export function HomeInteractions() {
 
     return () => {
       controller.abort();
-      if (loaderHideTimer !== null) window.clearTimeout(loaderHideTimer);
-      if (loaderRemoveTimer !== null) window.clearTimeout(loaderRemoveTimer);
       if (refreshTimer !== null) window.clearTimeout(refreshTimer);
       if (idleTimer !== null) window.clearTimeout(idleTimer);
       if (particlesRafId) cancelAnimationFrame(particlesRafId);

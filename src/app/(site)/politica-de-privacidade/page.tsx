@@ -27,10 +27,10 @@ export default function PrivacyPolicyPage() {
       <JsonLd data={schema} />
 
       <section className={styles.pageHero}>
-        <div className="container">
+        <div className="container" data-page-enter>
           <Breadcrumbs items={breadcrumbs} />
           <p className="eyebrow">Privacidade e transparência · LGPD</p>
-          <h1>Política de Privacidade</h1>
+          <h1>Política de <em>Privacidade</em></h1>
           <p className={styles.intro}>
             Esta política explica como a {company.legalName} coleta, utiliza e protege informações compartilhadas pelos
             visitantes deste site, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).

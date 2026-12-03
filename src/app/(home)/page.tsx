@@ -2,8 +2,10 @@ import Link from "next/link";
 import { HomeIcon } from "@/components/home/home-icons";
 import { HomeInteractions } from "@/components/home/home-interactions";
 import { JsonLd } from "@/components/json-ld";
+import { ServicesMenu } from "@/components/services-menu";
 import { company } from "@/content/company";
 import { BRAND_MEDIA, HOME_MEDIA } from "@/content/media";
+import { serviceNavigation } from "@/content/services";
 import { buildFaqSchema, buildGraph, buildWebPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/site";
 
@@ -104,12 +106,10 @@ export default function HomePage() {
           </a>
 
           <div className="hidden items-center gap-8 md:flex">
-            <Link
-              href="/servicos/"
-              className="nav-link interactive text-xs font-medium uppercase tracking-[0.12rem] text-[#405654] transition-colors hover:text-[#06454d]"
-            >
-              Serviços
-            </Link>
+            <ServicesMenu
+              items={serviceNavigation}
+              summaryClassName="nav-link interactive text-xs font-medium uppercase tracking-[0.12rem] text-[#405654] transition-colors hover:text-[#06454d]"
+            />
             <Link
               href="/sobre/"
               className="nav-link interactive text-xs font-medium uppercase tracking-[0.12rem] text-[#405654] transition-colors hover:text-[#06454d]"

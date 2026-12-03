@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/breadcrumbs";
+import { EditorialHero } from "@/components/editorial-hero";
 import { JsonLd } from "@/components/json-ld";
 import { QuoteBand } from "@/components/quote-band";
 import { company, formattedAddress } from "@/content/company";
-import { BRAND_MEDIA } from "@/content/media";
+import { BRAND_MEDIA, HOME_MEDIA } from "@/content/media";
 import { buildBreadcrumbSchema, buildGraph, buildWebPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/site";
 import styles from "@/components/page.module.css";
@@ -30,20 +30,17 @@ export default function About() {
     <>
       <JsonLd data={schema} />
 
-      <section className={styles.pageHero}>
-        <div className="container">
-          <Breadcrumbs items={breadcrumbs} />
-          <p className="eyebrow">Sobre a Integrar · Desde 2011</p>
-          <h1>{company.name}</h1>
-          <p className={styles.intro}>
-            {company.positioning}. {company.mainActivity} em {company.primaryCity} e Minas Gerais.
-          </p>
-        </div>
-      </section>
+      <EditorialHero
+        items={breadcrumbs}
+        label="Divinópolis/MG · Desde 2011"
+        title={company.name}
+        description={`${company.positioning}. ${company.mainActivity} em ${company.primaryCity} e Minas Gerais.`}
+        media={HOME_MEDIA.introBanner}
+      />
 
       <section className={`container ${styles.contentSection} ${styles.about}`}>
-        <div>
-          <h2>Mais de uma década integrando vidro, alumínio e arquitetura</h2>
+        <div data-reveal>
+          <h2>Mais de uma década integrando <em>vidro, alumínio e arquitetura</em></h2>
           <p>
             Fundada em <strong>31 de outubro de 2011</strong>, a <strong>{company.legalName}</strong> atua na
             fabricação, comercialização e instalação de soluções arquitetônicas em vidro e alumínio para obras
@@ -68,7 +65,7 @@ export default function About() {
           </div>
         </div>
 
-        <aside className={styles.factsCard} aria-label="Informações oficiais da empresa">
+        <aside className={styles.factsCard} data-reveal="second" aria-label="Informações oficiais da empresa">
           <div className={styles.brandPanel} style={{ marginBottom: "1.25rem", minHeight: "10rem" }}>
             <Image src={BRAND_MEDIA.logo.src} width={200} height={144} alt={BRAND_MEDIA.logo.alt} />
           </div>

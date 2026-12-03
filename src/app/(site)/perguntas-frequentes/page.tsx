@@ -34,10 +34,10 @@ export default function FaqPage() {
       <JsonLd data={schema} />
 
       <section className={styles.pageHero}>
-        <div className="container">
+        <div className="container" data-page-enter>
           <Breadcrumbs items={breadcrumbs} />
-          <p className="eyebrow">Perguntas frequentes · AEO</p>
-          <h1>Dúvidas sobre esquadrias de alumínio e vidros sob medida</h1>
+          <p className="eyebrow">Perguntas frequentes</p>
+          <h1>Dúvidas sobre esquadrias de alumínio e <em>vidros sob medida</em></h1>
           <p className={styles.intro}>
             Respostas objetivas sobre nossa fabricação em Divinópolis/MG, sistemas de esquadrias, fachadas de vidro,
             prazos contratuais e solicitação de orçamento.
@@ -46,8 +46,8 @@ export default function FaqPage() {
       </section>
 
       <section className={`container ${styles.contentSection}`}>
-        <h2 id="sobre-empresa">Sobre a Integrar Vidros e Esquadrias</h2>
-        <div className={styles.faqList}>
+        <h2 id="sobre-empresa" data-reveal>Sobre a Integrar Vidros e Esquadrias</h2>
+        <div className={styles.faqList} data-reveal>
           {institucional.map((item) => (
             <details key={item.id} className={styles.faqItem} open>
               <summary>{item.question}</summary>
@@ -56,10 +56,10 @@ export default function FaqPage() {
           ))}
         </div>
 
-        <h2 id="sobre-produtos" style={{ marginTop: "3rem" }}>
+        <h2 id="sobre-produtos" className={styles.faqGroupHeading} data-reveal>
           Produtos, sistemas e especificações técnicas
         </h2>
-        <div className={styles.faqList}>
+        <div className={styles.faqList} data-reveal>
           {produtos.map((item) => (
             <details key={item.id} className={styles.faqItem}>
               <summary>{item.question}</summary>
@@ -68,10 +68,10 @@ export default function FaqPage() {
           ))}
         </div>
 
-        <h2 id="comparativos" style={{ marginTop: "3rem" }}>
+        <h2 id="comparativos" className={styles.faqGroupHeading} data-reveal>
           Comparativos técnicos rápidos
         </h2>
-        <div className={styles.tableWrap}>
+        <div className={styles.tableWrap} data-reveal>
           <table className={styles.compareTable}>
             <thead>
               <tr>
@@ -100,10 +100,10 @@ export default function FaqPage() {
           </table>
         </div>
 
-        <h2 id="sobre-orcamento" style={{ marginTop: "3rem" }}>
+        <h2 id="sobre-orcamento" className={styles.faqGroupHeading} data-reveal>
           Orçamentos, prazos e atendimento regional
         </h2>
-        <div className={styles.faqList}>
+        <div className={styles.faqList} data-reveal>
           {orcamento.map((item) => (
             <details key={item.id} className={styles.faqItem}>
               <summary>{item.question}</summary>

@@ -14,6 +14,8 @@ export interface Service {
   h1: string;
   summary: string;
   description: string;
+  lineContext: string;
+  showInNavigation?: true;
   benefits: readonly string[];
   applications: readonly string[];
   technicalFeatures: readonly string[];
@@ -23,6 +25,8 @@ export interface Service {
   faqs: readonly ServiceFaq[];
   lastModified: string;
 }
+
+export const aluminumLines = ["SUPREMA", "GOLD", "LINHA CHROMA", "LINHA PERFECTA"] as const;
 
 export const serviceCategories = [
   {
@@ -47,6 +51,9 @@ export const services: readonly Service[] = [
   {
     id: "esquadrias-de-aluminio",
     slug: "esquadrias-de-aluminio",
+    showInNavigation: true,
+    lineContext:
+      "Para escolher os perfis, avaliamos as dimensões do vão, a exposição ao vento e à chuva, o tipo de abertura e o peso das folhas. Esses dados orientam a combinação de esquadria, vidro e ferragens.",
     category: "esquadrias",
     title: "Esquadrias de Alumínio Sob Medida",
     shortTitle: "Esquadrias de alumínio",
@@ -96,11 +103,14 @@ export const services: readonly Service[] = [
           "Sim. Fabricamos esquadrias de alumínio na linha Suprema e em soluções personalizadas de alto padrão, definindo o sistema mais adequado conforme as medidas e exigências de cada vão.",
       },
     ],
-    lastModified: "2026-12-02",
+    lastModified: "2026-12-03",
   },
   {
     id: "portas-e-janelas-de-aluminio",
     slug: "portas-e-janelas-de-aluminio",
+    showInNavigation: true,
+    lineContext:
+      "Em portas e janelas, a escolha depende de como a folha abre, do espaço para circulação e das opções de vidro e ferragens. A compatibilidade com telas e persianas também pode influenciar a especificação.",
     category: "esquadrias",
     title: "Portas e Janelas de Alumínio",
     shortTitle: "Portas e janelas",
@@ -148,11 +158,14 @@ export const services: readonly Service[] = [
           "Sim. Além de portas e janelas, desenvolvemos portões de alumínio sob medida harmonizados com a linguagem arquitetônica da fachada.",
       },
     ],
-    lastModified: "2026-12-02",
+    lastModified: "2026-12-03",
   },
   {
     id: "persianas-integradas",
     slug: "persianas-integradas",
+    showInNavigation: true,
+    lineContext:
+      "A persiana integrada precisa de espaço para a caixa e as guias. Com motorização, a passagem da alimentação e o tipo de acionamento devem ser previstos junto com a esquadria.",
     category: "esquadrias",
     title: "Persianas Integradas e Automação",
     shortTitle: "Persianas integradas",
@@ -200,11 +213,14 @@ export const services: readonly Service[] = [
           "Sim. A persiana integrada pode ser fornecida com motorização elétrica, acionada por interruptor, controle remoto ou integrada a sistemas de automação residencial.",
       },
     ],
-    lastModified: "2026-12-02",
+    lastModified: "2026-12-03",
   },
   {
     id: "pele-de-vidro",
     slug: "pele-de-vidro",
+    showInNavigation: true,
+    lineContext:
+      "Em fachadas, essas linhas podem compor portas e janelas complementares. A pele de vidro e o Structural Glazing exigem sistema de fachada, ancoragens e fixação do vidro dimensionados para o projeto.",
     category: "vidros",
     title: "Pele de Vidro e Fachadas Structural Glazing",
     shortTitle: "Pele de vidro e fachadas",
@@ -252,13 +268,16 @@ export const services: readonly Service[] = [
           "Sim. Além de edifícios comerciais, a pele de vidro é muito utilizada em residências de alto padrão, especialmente em fachadas com pé-direito duplo e escadas.",
       },
     ],
-    lastModified: "2026-12-02",
+    lastModified: "2026-12-03",
   },
   {
     id: "portas-em-acm",
     slug: "portas-em-acm",
+    showInNavigation: true,
+    lineContext:
+      "Ao combinar a porta ACM com as esquadrias do entorno, podemos coordenar a cor e o alinhamento dos perfis. A estrutura da porta, o painel e as ferragens são especificados conforme o vão e o peso da folha.",
     category: "esquadrias",
-    title: "Portas em ACM Sob Medida",
+    title: "Portas ACM sob medida",
     shortTitle: "Portas em ACM",
     metaTitle: "Portas em ACM Sob Medida de Alto Padrão em Divinópolis",
     metaDescription:
@@ -304,13 +323,16 @@ export const services: readonly Service[] = [
           "Sim. A porta em ACM pode ser preparada sob medida para receber fechaduras digitais ou eletrônicas definidas no projeto.",
       },
     ],
-    lastModified: "2026-12-02",
+    lastModified: "2026-12-03",
   },
   {
     id: "guarda-corpos-de-vidro",
     slug: "guarda-corpos-de-vidro",
+    showInNavigation: true,
+    lineContext:
+      "Nos vãos próximos ao guarda-corpo, os perfis das portas e janelas podem ter acabamento coordenado com o conjunto. A proteção contra quedas exige especificação própria do vidro, das fixações e da base de apoio.",
     category: "vidros",
-    title: "Guarda-Corpos em Vidro e Panorâmicos",
+    title: "Guarda-Corpos em Vidros e Panorâmicos",
     shortTitle: "Guarda-corpos em vidro",
     metaTitle: "Guarda-Corpo de Vidro e Panorâmico em Divinópolis",
     metaDescription:
@@ -356,11 +378,13 @@ export const services: readonly Service[] = [
           "É o modelo que reduz ao mínimo as interferências metálicas na linha de visão, priorizando fixações discretas e chapas contínuas de vidro para valorizar a paisagem.",
       },
     ],
-    lastModified: "2026-12-02",
+    lastModified: "2026-12-03",
   },
   {
     id: "vidros-temperados-e-laminados",
     slug: "vidros-temperados-e-laminados",
+    lineContext:
+      "Quando o vidro é instalado em uma esquadria, as dimensões, a espessura e o peso da chapa precisam ser compatíveis com os perfis e as ferragens. A função do vidro orienta a escolha do tipo de segurança.",
     category: "vidros",
     title: "Vidros Temperados e Laminados",
     shortTitle: "Vidros temperados e laminados",
@@ -393,7 +417,7 @@ export const services: readonly Service[] = [
       "Tonalidades incolor, fumê, verde, refletivo ou controle solar.",
       "Aplicação integrada em projetos completos de esquadrias e fachadas.",
     ],
-    relatedSlugs: ["guarda-corpos-de-vidro", "pele-de-vidro", "fechamento-de-area-gourmet"],
+    relatedSlugs: ["vidros-temperados-e-area-gourmet", "guarda-corpos-de-vidro", "pele-de-vidro"],
     whatsappMessage:
       "Olá! Gostaria de solicitar um orçamento de vidros temperados ou laminados sob medida. Conheci a Integrar Vidros através do site.",
     faqs: [
@@ -408,11 +432,13 @@ export const services: readonly Service[] = [
           "O vidro laminado (ou temperado laminado) é indispensável em guarda-corpos, fachadas e coberturas, além de ser muito indicado quando se busca maior conforto acústico e proteção contra desbotamento de móveis.",
       },
     ],
-    lastModified: "2026-12-02",
+    lastModified: "2026-12-03",
   },
   {
     id: "fechamento-de-area-gourmet",
     slug: "fechamento-de-area-gourmet",
+    lineContext:
+      "No fechamento de áreas gourmet, largura do vão, espaço para recolher as folhas e exposição à chuva ajudam a definir perfis, trilhos e vedações. As medidas também orientam a escolha do vidro.",
     category: "vidros",
     title: "Fechamento de Área Gourmet",
     shortTitle: "Fechamento de área gourmet",
@@ -445,7 +471,7 @@ export const services: readonly Service[] = [
       "Acabamento dos perfis coordenado com as demais esquadrias da residência.",
       "Opção de integração com telas mosquiteiro ou portas de passagem rápida.",
     ],
-    relatedSlugs: ["portas-e-janelas-de-aluminio", "esquadrias-de-aluminio", "guarda-corpos-de-vidro"],
+    relatedSlugs: ["vidros-temperados-e-area-gourmet", "portas-e-janelas-de-aluminio", "guarda-corpos-de-vidro"],
     whatsappMessage:
       "Olá! Gostaria de solicitar um orçamento para fechamento de área gourmet. Conheci a Integrar Vidros através do site.",
     faqs: [
@@ -460,9 +486,72 @@ export const services: readonly Service[] = [
           "Sim. Quando fabricado sob medida com perfis e vedações adequados, o fechamento protege o mobiliário e permite usar a área gourmet com conforto mesmo em dias chuvosos.",
       },
     ],
-    lastModified: "2026-12-02",
+    lastModified: "2026-12-03",
+  },
+  {
+    id: "vidros-temperados-e-area-gourmet",
+    slug: "vidros-temperados-e-area-gourmet",
+    category: "vidros",
+    showInNavigation: true,
+    title: "Vidros Temperados e Área Gourmet",
+    shortTitle: "Vidros e fechamento de área gourmet",
+    metaTitle: "Vidros Temperados e Área Gourmet em Divinópolis",
+    metaDescription:
+      "Vidros temperados sob medida e fechamento de áreas gourmet em Divinópolis/MG. Conheça opções de abertura, esquadrias e vidros de segurança.",
+    h1: "Vidros temperados e fechamento de área gourmet",
+    summary:
+      "Fornecimento e instalação de vidros sob medida para portas, divisórias e fechamentos, com soluções em vidro e alumínio para áreas gourmet em Divinópolis/MG e região.",
+    description:
+      "Um fechamento envidraçado permite conectar a área gourmet à varanda ou ao jardim e proteger o ambiente em dias de chuva e vento. A Integrar avalia o que precisa abrir, os pontos de passagem e as condições do local para propor um sistema compatível com o uso diário.",
+    lineContext:
+      "Quando o fechamento utiliza esquadrias, comparamos os perfis conforme a abertura desejada, o peso das folhas e a exposição do vão. A indicação do vidro considera a aplicação de cada painel e os requisitos de segurança.",
+    benefits: [
+      "Entrada de luz natural com visão para o jardim, a varanda ou a piscina.",
+      "Aberturas planejadas de acordo com a circulação e a posição dos móveis.",
+      "Proteção contra vento e chuva conforme o sistema de fechamento especificado.",
+    ],
+    applications: [
+      "Fechamentos de áreas gourmet, varandas e espaços de convivência.",
+      "Portas de passagem e painéis fixos de vidro conforme as condições do vão.",
+      "Divisórias envidraçadas em ambientes residenciais e comerciais.",
+    ],
+    technicalFeatures: [
+      "Definição das folhas, trilhos e vedações a partir das dimensões do vão e do espaço de manobra.",
+      "Seleção de vidro de segurança conforme a função, a posição e a exposição de cada painel.",
+      "Conferência de níveis do piso, apoios e espaço para abertura antes da fabricação.",
+    ],
+    customizationOptions: [
+      "Posição dos painéis fixos e folhas móveis de acordo com o acesso ao ambiente.",
+      "Acabamento dos perfis coordenado com as esquadrias próximas.",
+      "Opções de vidro avaliadas conforme a privacidade, a iluminação e o uso do espaço.",
+    ],
+    relatedSlugs: ["vidros-temperados-e-laminados", "fechamento-de-area-gourmet", "portas-e-janelas-de-aluminio"],
+    whatsappMessage:
+      "Olá! Gostaria de solicitar um orçamento de vidros sob medida ou fechamento de área gourmet.",
+    faqs: [
+      {
+        question: "Dá para fechar a área gourmet e manter uma passagem ampla?",
+        answer:
+          "Sim. A largura livre depende do tamanho do vão e de como as folhas se recolhem. A posição dos painéis fixos, o espaço junto às paredes e a circulação ajudam a definir a melhor configuração.",
+      },
+      {
+        question: "Todos os painéis da área gourmet podem ser de vidro temperado?",
+        answer:
+          "Depende da função de cada painel. A posição, os apoios e os requisitos de segurança determinam se o vidro temperado, laminado ou outra composição é indicada.",
+      },
+      {
+        question: "O que enviar para orçar um fechamento de área gourmet?",
+        answer:
+          "Informe a cidade da obra e envie fotos, largura e altura aproximadas do vão e o tipo de abertura desejado. Se houver projeto, o PDF ajuda na análise técnica.",
+      },
+    ],
+    lastModified: "2026-12-03",
   },
 ];
+
+export const serviceNavigation = services
+  .filter((service) => service.showInNavigation)
+  .map(({ slug, title }) => ({ label: title, href: `/servicos/${slug}/` }));
 
 export function getServiceBySlug(slug: string): Service | undefined {
   return services.find((service) => service.slug === slug);

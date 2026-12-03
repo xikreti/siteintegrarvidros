@@ -13,16 +13,17 @@
     opacity 260ms ease;
 }
 
-.hidden {
+.hidden:not(:has(details[open])) {
   transform: translateY(calc(100% + 1.5rem));
   opacity: 0;
 }
 
-.hidden .dock {
+.hidden:not(:has(details[open])) .dock {
   pointer-events: none;
 }
 
 .dock {
+  position: relative;
   pointer-events: auto;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

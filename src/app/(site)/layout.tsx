@@ -4,10 +4,13 @@ import { AnalyticsScripts } from "@/components/analytics-scripts";
 import { BackToTop } from "@/components/back-to-top";
 import { JsonLd } from "@/components/json-ld";
 import { MobileAppChrome } from "@/components/mobile-app-chrome";
+import { PageMotion } from "@/components/page-motion";
 import { Footer, Header } from "@/components/shell";
 import { company } from "@/content/company";
 import { BRAND_MEDIA } from "@/content/media";
+import { serviceNavigation } from "@/content/services";
 import { buildGlobalGraph } from "@/lib/schema";
+import { siteFontVariables } from "@/lib/site-fonts";
 import "../globals.css";
 
 export const viewport: Viewport = {
@@ -31,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function SiteRootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={siteFontVariables}>
       <body>
         <JsonLd data={buildGlobalGraph()} />
         <AnalyticsScripts />
@@ -44,7 +47,8 @@ export default function SiteRootLayout({ children }: { children: ReactNode }) {
         </main>
         <Footer />
         <BackToTop />
-        <MobileAppChrome />
+        <PageMotion />
+        <MobileAppChrome serviceLinks={serviceNavigation} />
       </body>
     </html>
   );

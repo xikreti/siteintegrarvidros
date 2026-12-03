@@ -20,14 +20,23 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: node --check public/experiencia/landing.js
       - run: npm run build
       - name: Verificar arquivos exportados
         run: |
-          test -s out/index.html
-          test -s out/servicos/index.html
-          test -s out/sobre/index.html
-          test -s out/contato/index.html
-          test -s out/experiencia/index.html
-          test -s out/experiencia/landing.js
-          test -s out/404.html
+          for arquivo in \
+            out/index.html \
+            out/servicos/index.html \
+            out/servicos/esquadrias-de-aluminio/index.html \
+            out/servicos/vidros-temperados-e-area-gourmet/index.html \
+            out/sobre/index.html \
+            out/contato/index.html \
+            out/perguntas-frequentes/index.html \
+            out/politica-de-privacidade/index.html \
+            out/robots.txt \
+            out/sitemap.xml \
+            out/404.html; do
+            if [ ! -s "$arquivo" ]; then
+              printf 'Arquivo exportado ausente ou vazio em %s\n' "$arquivo" >&2
+              exit 1
+            fi
+          done

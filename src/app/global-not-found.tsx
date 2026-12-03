@@ -5,6 +5,8 @@ import { MobileAppChrome } from "@/components/mobile-app-chrome";
 import styles from "@/components/page.module.css";
 import { company } from "@/content/company";
 import { BRAND_MEDIA } from "@/content/media";
+import { serviceNavigation } from "@/content/services";
+import { siteFontVariables } from "@/lib/site-fonts";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -23,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={siteFontVariables}>
       <body>
         <a className="skip-link" href="#conteudo">
           Ir para o conteúdo
@@ -53,7 +55,7 @@ export default function GlobalNotFound() {
           </section>
         </main>
         <Footer />
-        <MobileAppChrome />
+        <MobileAppChrome serviceLinks={serviceNavigation} />
       </body>
     </html>
   );

@@ -4,12 +4,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MobileTabBar } from "./mobile-tab-bar";
 import { MobileTopBar } from "./mobile-top-bar";
+import type { ServiceMenuItem } from "./services-menu";
 
 const TOP_ZONE = 80;
 const DELTA = 6;
 
 /** Barras superior e inferior do app mobile: somem ao rolar para baixo e voltam ao rolar para cima. */
-export function MobileAppChrome() {
+export function MobileAppChrome({ serviceLinks }: { serviceLinks: readonly ServiceMenuItem[] }) {
   const pathname = usePathname();
   const [hidden, setHidden] = useState(false);
 
@@ -52,7 +53,7 @@ export function MobileAppChrome() {
   return (
     <>
       <MobileTopBar hidden={hidden} />
-      <MobileTabBar hidden={hidden} />
+      <MobileTabBar hidden={hidden} serviceLinks={serviceLinks} />
     </>
   );
 }

@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { company, formattedAddress } from "@/content/company";
+import { serviceNavigation } from "@/content/services";
 import { footerNavigation, navigation } from "@/lib/site";
 import { Brand } from "./brand";
 import { QuoteLink } from "./quote-link";
+import { ServicesMenu } from "./services-menu";
 import styles from "./shell.module.css";
 
 export function Header() {
@@ -11,7 +13,9 @@ export function Header() {
       <div className={`container ${styles.headerInner}`}>
         <Brand />
         <nav aria-label="Navegação principal" className={styles.desktopNav}>
-          {navigation.map(({ label, href }) => (
+          {navigation.map(({ label, href }) => href === "/servicos/" ? (
+            <ServicesMenu key={href} items={serviceNavigation} summaryClassName={styles.desktopLink} />
+          ) : (
             <Link href={href} key={href}>
               {label}
             </Link>

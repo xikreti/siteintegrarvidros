@@ -155,10 +155,11 @@ export const HOME_MEDIA = {
 export const SERVICE_MEDIA = {
   "esquadrias-de-aluminio": HOME_MEDIA.heroSlide1,
   "portas-e-janelas-de-aluminio": HOME_MEDIA.galleryPortasJanelas,
-  "persianas-integradas": HOME_MEDIA.servicesCard1,
+  "persianas-integradas": HOME_MEDIA.audienceResidencial,
   "pele-de-vidro": HOME_MEDIA.galleryPeleDeVidro,
   "portas-em-acm": HOME_MEDIA.galleryPortasAcm,
   "guarda-corpos-de-vidro": HOME_MEDIA.galleryGuardaCorpos,
   "vidros-temperados-e-laminados": HOME_MEDIA.heroSlide3,
   "fechamento-de-area-gourmet": HOME_MEDIA.placesAreaGourmet,
+  "vidros-temperados-e-area-gourmet": HOME_MEDIA.placesAreaGourmet,
 } as const satisfies Record<string, MediaAsset>;

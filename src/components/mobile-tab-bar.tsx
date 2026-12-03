@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./mobile-tab-bar.module.css";
+import { ServicesMenu, type ServiceMenuItem } from "./services-menu";
 
 interface TabItem {
   id: "home" | "services" | "about" | "faq" | "contact";
@@ -109,7 +110,7 @@ function TabIcon({ id, active }: { id: TabItem["id"]; active: boolean }) {
   }
 }
 
-export function MobileTabBar({ hidden = false }: { hidden?: boolean }) {
+export function MobileTabBar({ hidden = false, serviceLinks }: { hidden?: boolean; serviceLinks: readonly ServiceMenuItem[] }) {
   const pathname = usePathname() || "/";
 
   return (
@@ -117,18 +118,33 @@ export function MobileTabBar({ hidden = false }: { hidden?: boolean }) {
       <nav className={styles.dock} aria-label="Navegação inferior do aplicativo">
         {TABS.map((tab) => {
           const active = tab.match(pathname);
+          const className = `${styles.tab} ${active ? styles.active : ""}`;
+          const content = (
+            <>
+              <span className={styles.icon}>
+                <TabIcon id={tab.id} active={active} />
+              </span>
+              <span className={styles.label}>{tab.label}</span>
+            </>
+          );
+
+          if (tab.id === "services") {
+            return (
+              <ServicesMenu key={tab.id} items={serviceLinks} summaryClassName={className} mobile>
+                {content}
+              </ServicesMenu>
+            );
+          }
+
           return (
             <Link
               key={tab.href}
               href={tab.href}
               aria-label={tab.ariaLabel}
               aria-current={active ? "page" : undefined}
-              className={`${styles.tab} ${active ? styles.active : ""}`}
+              className={className}
             >
-              <span className={styles.icon}>
-                <TabIcon id={tab.id} active={active} />
-              </span>
-              <span className={styles.label}>{tab.label}</span>
+              {content}
             </Link>
           );
         })}

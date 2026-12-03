@@ -30,20 +30,21 @@ export default function Contact() {
       <JsonLd data={schema} />
 
       <section className={styles.pageHero}>
-        <div className="container">
+        <div className="container" data-page-enter>
           <Breadcrumbs items={breadcrumbs} />
           <p className="eyebrow">Contato e orçamento · {company.primaryCity}</p>
-          <h1>Conte sobre seu projeto</h1>
+          <h1>Conte sobre <em>seu projeto</em></h1>
           <p className={styles.intro}>
             Atendemos clientes finais, arquitetos, engenheiros e construtoras. Informe a cidade da obra, as soluções
             desejadas e, se já possuir, envie seu projeto arquitetônico em PDF ou fotos dos vãos.
           </p>
+          <a href="#form-orcamento-titulo" className="button button--primary">Preencher pedido de orçamento</a>
         </div>
       </section>
 
-      <section aria-label="Canais de atendimento" className={`container ${styles.contentSection}`}>
-        <div className={styles.detailGrid}>
-          <article className={styles.detailCard}>
+      <div className={`container ${styles.contentSection} ${styles.contactLayout}`}>
+        <section aria-label="Canais de atendimento" className={styles.contactChannels}>
+          <article className={styles.detailCard} data-reveal>
             <span className={styles.icon}>
               <Icon name="phone" />
             </span>
@@ -54,7 +55,7 @@ export default function Contact() {
             </a>
           </article>
 
-          <article className={styles.detailCard}>
+          <article className={styles.detailCard} data-reveal>
             <span className={styles.icon}>
               <Icon name="pin" />
             </span>
@@ -66,7 +67,7 @@ export default function Contact() {
           </article>
 
           {whatsappLink(company.whatsapp) && (
-            <article className={styles.detailCard}>
+            <article className={styles.detailCard} data-reveal>
               <span className={styles.icon}>
                 <Icon name="chat" />
               </span>
@@ -77,7 +78,7 @@ export default function Contact() {
           )}
 
           {company.email && (
-            <article className={styles.detailCard}>
+            <article className={styles.detailCard} data-reveal>
               <span className={styles.icon}>
                 <Icon name="mail" />
               </span>
@@ -88,7 +89,7 @@ export default function Contact() {
             </article>
           )}
 
-          <article className={styles.detailCard}>
+          <article className={styles.detailCard} data-reveal>
             <span className={styles.icon}>
               <Icon name="shield" />
             </span>
@@ -98,15 +99,15 @@ export default function Contact() {
               cidades da região em Minas Gerais conforme escopo e viabilidade logística.
             </p>
           </article>
-        </div>
+        </section>
 
-        <section style={{ marginTop: "3rem" }} aria-labelledby="form-orcamento-titulo">
-          <h2 id="form-orcamento-titulo" style={{ marginBottom: "1rem" }}>
+        <section className={styles.contactFormPanel} data-reveal="second" aria-labelledby="form-orcamento-titulo">
+          <h2 id="form-orcamento-titulo">
             Solicitar orçamento sob medida
           </h2>
           <QuoteForm />
         </section>
-      </section>
+      </div>
     </>
   );
 }

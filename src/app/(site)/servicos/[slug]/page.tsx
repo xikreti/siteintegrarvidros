@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Breadcrumbs } from "@/components/breadcrumbs";
+import { EditorialHero } from "@/components/editorial-hero";
 import { JsonLd } from "@/components/json-ld";
 import { QuoteBand } from "@/components/quote-band";
 import { QuoteLink } from "@/components/quote-link";
-import { SERVICE_MEDIA } from "@/content/media";
-import { getRelatedServices, getServiceBySlug, services } from "@/content/services";
+import { ServiceCard } from "@/components/service-card";
+import { HOME_MEDIA, SERVICE_MEDIA } from "@/content/media";
+import { aluminumLines, getRelatedServices, getServiceBySlug, services } from "@/content/services";
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
@@ -15,6 +16,7 @@ import {
   buildWebPageSchema,
 } from "@/lib/schema";
 import { pageMetadata } from "@/lib/site";
+import editorial from "@/components/editorial.module.css";
 import styles from "@/components/page.module.css";
 
 export function generateStaticParams() {
@@ -55,6 +57,13 @@ export default async function ServiceDetailPage({
   if (!service) notFound();
 
   const related = getRelatedServices(service.relatedSlugs);
+  const media = SERVICE_MEDIA[service.slug as keyof typeof SERVICE_MEDIA];
+  const specifications = [
+    { title: "Principais benefícios", items: service.benefits },
+    { title: "Aplicações arquitetônicas", items: service.applications },
+    { title: "Características técnicas", items: service.technicalFeatures },
+    { title: "Opções de personalização", items: service.customizationOptions },
+  ];
   const path = `/servicos/${service.slug}/`;
   const breadcrumbs = [
     { name: "Início", path: "/" },
@@ -67,7 +76,7 @@ export default async function ServiceDetailPage({
       path,
       name: service.metaTitle,
       description: service.metaDescription,
-      primaryImage: SERVICE_MEDIA[service.slug as keyof typeof SERVICE_MEDIA],
+      primaryImage: media,
     }),
     buildBreadcrumbSchema(breadcrumbs),
     buildServiceSchema(service),
@@ -78,102 +87,82 @@ export default async function ServiceDetailPage({
     <>
       <JsonLd data={schema} />
 
-      <section className={styles.pageHero}>
+      <EditorialHero
+        items={breadcrumbs}
+        label={service.category === "esquadrias" ? "Esquadrias de alumínio" : "Vidros arquitetônicos"}
+        title={service.h1}
+        description={service.summary}
+        media={media ?? HOME_MEDIA.introBanner}
+      >
+        <QuoteLink variant="light" message={service.whatsappMessage} source={`service_hero_${service.slug}`} />
+        <Link href="/servicos/" className="button button--outline">
+          Ver todas as soluções
+        </Link>
+      </EditorialHero>
+
+      <section className={editorial.section} aria-labelledby="sobre-solucao">
+        <div className={`container ${editorial.overview}`}>
+          <div data-reveal>
+            <h2 id="sobre-solucao" className={editorial.sectionTitle}>Sobre <em>a solução</em></h2>
+            <p className={editorial.sectionIntro}>{service.description}</p>
+          </div>
+          <section className={editorial.lines} data-reveal="second" aria-labelledby="linhas-aluminio">
+            <h2 id="linhas-aluminio">Linhas de alumínio no projeto</h2>
+            <p>Avaliamos as linhas de acordo com as esquadrias previstas para a obra.</p>
+            <ul className={editorial.lineNames}>
+              {aluminumLines.map((line) => <li key={line}>{line}</li>)}
+            </ul>
+            <p>{service.lineContext}</p>
+          </section>
+        </div>
+      </section>
+
+      <section className={`${editorial.section} ${editorial.technical}`} aria-labelledby="caracteristicas-projeto">
         <div className="container">
-          <Breadcrumbs items={breadcrumbs} />
-          <p className="eyebrow">
-            {service.category === "esquadrias" ? "Esquadrias de alumínio" : "Vidros arquitetônicos"}
-          </p>
-          <h1>{service.h1}</h1>
-          <p className={styles.intro}>{service.summary}</p>
-          <div className={styles.actions}>
-            <QuoteLink
-              label="Solicitar orçamento"
-              message={service.whatsappMessage}
-              source={`service_hero_${service.slug}`}
-            />
-            <Link href="/servicos/" className="button button--outline">
-              Ver todas as soluções
-            </Link>
+          <div className={editorial.sectionHeader} data-reveal>
+            <h2 id="caracteristicas-projeto" className={editorial.sectionTitle}>Características <em>do projeto</em></h2>
+          </div>
+          <div className={editorial.specifications}>
+            {specifications.map(({ title, items }, index) => (
+              <article key={title} className={editorial.specification} data-reveal={index % 2 === 0 ? "first" : "second"}>
+                <h3>{title}</h3>
+                <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className={`container ${styles.contentSection}`}>
-        <div className={styles.prose}>
-          <h2>Sobre a solução</h2>
-          <p>{service.description}</p>
-        </div>
-
-        <div className={styles.featureGrid}>
-          <article className={styles.featureBox}>
-            <h2>Principais benefícios</h2>
-            <ul className={styles.bulletList}>
-              {service.benefits.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </article>
-
-          <article className={styles.featureBox}>
-            <h2>Aplicações arquitetônicas</h2>
-            <ul className={styles.bulletList}>
-              {service.applications.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </article>
-
-          <article className={styles.featureBox}>
-            <h2>Características técnicas</h2>
-            <ul className={styles.bulletList}>
-              {service.technicalFeatures.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </article>
-
-          <article className={styles.featureBox}>
-            <h2>Opções de personalização</h2>
-            <ul className={styles.bulletList}>
-              {service.customizationOptions.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </article>
-        </div>
-
-        {service.faqs.length > 0 && (
-          <section className={styles.faqSection} aria-labelledby="faq-servico">
-            <h2 id="faq-servico">Perguntas frequentes sobre {service.shortTitle.toLowerCase()}</h2>
-            <div className={styles.faqList}>
-              {service.faqs.map((faq) => (
-                <details key={faq.question} className={styles.faqItem} open>
+      {service.faqs.length > 0 && (
+        <section className={`${editorial.section} ${editorial.faq}`} aria-labelledby="faq-servico">
+          <div className={`container ${editorial.faqGrid}`}>
+            <h2 id="faq-servico" className={editorial.sectionTitle} data-reveal>Perguntas <em>frequentes</em></h2>
+            <div className={styles.faqList} data-reveal="second">
+              {service.faqs.map((faq, index) => (
+                <details key={faq.question} className={styles.faqItem} open={index === 0}>
                   <summary>{faq.question}</summary>
                   <p>{faq.answer}</p>
                 </details>
               ))}
             </div>
-          </section>
-        )}
+          </div>
+        </section>
+      )}
 
-        {related.length > 0 && (
-          <section className={styles.serviceList} aria-labelledby="servicos-relacionados">
-            <h2 id="servicos-relacionados">Soluções relacionadas</h2>
-            <div className={styles.serviceCards}>
+      {related.length > 0 && (
+        <section className={editorial.section} aria-labelledby="servicos-relacionados">
+          <div className="container">
+            <div className={editorial.sectionHeader} data-reveal>
+              <h2 id="servicos-relacionados" className={editorial.sectionTitle}>Soluções <em>relacionadas</em></h2>
+            </div>
+            <div className={editorial.cards}>
               {related.map((item) => (
-                <Link key={item.slug} href={`/servicos/${item.slug}/`} className={styles.card}>
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.summary}</p>
-                  </div>
-                  <span className={styles.cardLink}>Ver solução</span>
-                </Link>
+                <ServiceCard key={item.slug} service={item} />
               ))}
             </div>
-          </section>
-        )}
-      </section>
+          </div>
+        </section>
+      )}
 
       <QuoteBand
         heading={`Quer orçar ${service.shortTitle.toLowerCase()} para sua obra?`}

@@ -5,6 +5,9 @@ const config: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   poweredByHeader: false,
+  experimental: {
+    globalNotFound: true,
+  },
 };
 
 export default config;

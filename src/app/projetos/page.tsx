@@ -5,20 +5,32 @@ import { projects } from "@/content/projects";
 import { pageMetadata } from "@/lib/site";
 import styles from "@/components/page.module.css";
 
-export const metadata = pageMetadata("Projetos", "Conheça projetos da Integrar Vidros e Esquadrias.", "/projetos/", !projects.length);
+export const metadata = pageMetadata("Projetos", "Conheça obras realizadas pela Integrar Vidros e Esquadrias.", "/projetos/", {
+  hidden: !projects.length,
+});
 
 export default function Projects() {
   if (!projects.length) notFound();
 
-  return <>
-    <section className={styles.pageHero}><div className="container"><h1>Projetos</h1></div></section>
-    <section aria-label="Galeria de projetos" className={`container ${styles.contentSection} ${styles.detailGrid}`}>
-      {projects.map((project) => <article key={project.image} className={styles.project}>
-        <Image src={project.image} alt={project.alt} width={project.width} height={project.height} />
-        <h2>{project.name}</h2>
-        <p>{project.description}</p>
-      </article>)}
-    </section>
-    <QuoteBand />
-  </>;
+  return (
+    <>
+      <section className={styles.pageHero}>
+        <div className="container">
+          <p className="eyebrow">Portfólio</p>
+          <h1>Obras realizadas</h1>
+        </div>
+      </section>
+      <section aria-label="Galeria de projetos" className={`container ${styles.contentSection} ${styles.detailGrid}`}>
+        {projects.map((project) => (
+          <article key={project.slug} className={styles.project}>
+            <Image src={project.image} alt={project.alt} width={project.width} height={project.height} />
+            <h2>{project.name}</h2>
+            <p>{project.city} · {project.category}</p>
+            <p>{project.description}</p>
+          </article>
+        ))}
+      </section>
+      <QuoteBand source="projects_page" />
+    </>
+  );
 }

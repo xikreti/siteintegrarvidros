@@ -1,0 +1,56 @@
+import type { Metadata, Viewport } from "next";
+import Link from "next/link";
+import { Footer, Header } from "@/components/shell";
+import styles from "@/components/page.module.css";
+import { company } from "@/content/company";
+import "./globals.css";
+
+export const viewport: Viewport = {
+  themeColor: "#06454d",
+};
+
+export const metadata: Metadata = {
+  title: `Página não encontrada | ${company.shortName}`,
+  robots: { index: false, follow: false },
+  icons: {
+    icon: "/icone.png",
+    apple: "/icone.png",
+  },
+};
+
+export default function GlobalNotFound() {
+  return (
+    <html lang="pt-BR">
+      <body>
+        <a className="skip-link" href="#conteudo">
+          Ir para o conteúdo
+        </a>
+        <Header />
+        <main id="conteudo" tabIndex={-1}>
+          <section className={styles.pageHero}>
+            <div className="container">
+              <p className="eyebrow">Erro 404</p>
+              <h1>Página não encontrada</h1>
+              <p className={styles.intro}>
+                O endereço acessado não existe ou foi movido. Navegue para a página inicial, conheça nossas soluções em
+                vidros e esquadrias ou fale com nossa equipe.
+              </p>
+              <div className={styles.actions}>
+                <Link className="button button--primary" href="/">
+                  Voltar ao início
+                </Link>
+                <Link className="button button--outline" href="/servicos/">
+                  Ver soluções
+                </Link>
+                <Link className="button button--outline" href="/contato/">
+                  Contato
+                </Link>
+              </div>
+            </div>
+          </section>
+        </main>
+        <Footer />
+      </body>
+    </html>
+  );
+}

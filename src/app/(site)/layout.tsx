@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 import { Footer, Header } from "@/components/shell";
 import { company } from "@/content/company";
 import { buildGlobalGraph } from "@/lib/schema";
-import "./globals.css";
+import "../globals.css";
 
 export const viewport: Viewport = {
   themeColor: "#06454d",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function SiteRootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
       <body>

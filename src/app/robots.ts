@@ -4,8 +4,6 @@ import { isPublic } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-const DISALLOWED_EXPERIMENTAL = ["/experiencia/", "/teste-paginamaison/", "/teste-pagina-aether/"];
-
 export default function robots(): MetadataRoute.Robots {
   if (!isPublic || !company.officialUrl) {
     return {
@@ -21,7 +19,6 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: ["Googlebot", "Bingbot", "Applebot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot"],
         allow: "/",
-        disallow: DISALLOWED_EXPERIMENTAL,
       },
       {
         // Bloqueia crawlers de treinamento de modelos por padrão até decisão explícita da empresa
@@ -31,7 +28,6 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: DISALLOWED_EXPERIMENTAL,
       },
     ],
     sitemap: new URL("/sitemap.xml", company.officialUrl).href,

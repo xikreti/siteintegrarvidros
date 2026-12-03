@@ -7,11 +7,15 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../out", import.meta.url));
 const port = Number(process.env.PORT || "4173");
 const contentTypes = {
+  ".avif": "image/avif",
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
   ".json": "application/json",
   ".png": "image/png",
+  ".svg": "image/svg+xml",
   ".txt": "text/plain; charset=utf-8",
   ".webp": "image/webp",
   ".xml": "application/xml; charset=utf-8",
@@ -58,7 +62,12 @@ createServer(async (request, response) => {
     status = 404;
   }
 
-  response.writeHead(status, { "Content-Type": contentTypes[extname(target)] || "application/octet-stream" });
+  response.writeHead(status, {
+    "Content-Type": contentTypes[extname(target)] || "application/octet-stream",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "SAMEORIGIN",
+  });
   if (request.method === "HEAD") response.end();
   else createReadStream(target).on("error", () => response.destroy()).pipe(response);
 }).listen(port, "127.0.0.1", () => console.log(`Prévia local · http://127.0.0.1:${port}`));

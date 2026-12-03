@@ -10,13 +10,25 @@ if (isPublic) {
   try {
     if (company.officialUrl) origin = new URL(company.officialUrl);
   } catch {
-    // The same validation message covers missing and malformed addresses.
+    // Same validation message covers missing and malformed origins.
   }
 
-  if (!origin || origin.protocol !== "https:" || company.officialUrl !== origin.origin ||
-      !origin.hostname.includes(".") || origin.username || origin.password ||
-      !whatsappLink(company.whatsapp) || !company.serviceArea?.trim() || !services.length) {
-    throw new Error("Preencha o domínio HTTPS oficial, o WhatsApp, a região atendida e a lista de serviços antes do build público.");
+  const hasContactChannel = Boolean(company.phone?.trim() || whatsappLink(company.whatsapp));
+
+  if (
+    !origin ||
+    origin.protocol !== "https:" ||
+    company.officialUrl !== origin.origin ||
+    !origin.hostname.includes(".") ||
+    origin.username ||
+    origin.password ||
+    !hasContactChannel ||
+    !company.serviceArea?.trim() ||
+    !services.length
+  ) {
+    throw new Error(
+      "Preencha o domínio HTTPS oficial, um canal comercial (telefone ou WhatsApp), a região atendida e a lista de serviços antes do build público."
+    );
   }
 }
 
@@ -25,26 +37,71 @@ export const navigation = [
   { label: "Serviços", href: "/servicos/" },
   { label: "Sobre", href: "/sobre/" },
   ...(projects.length ? [{ label: "Projetos", href: "/projetos/" }] : []),
+  { label: "Perguntas frequentes", href: "/perguntas-frequentes/" },
   { label: "Contato", href: "/contato/" },
 ];
 
-export function pageMetadata(title: string, description: string, path: string, hidden = false): Metadata {
+export const footerNavigation = [
+  ...navigation,
+  { label: "Política de privacidade", href: "/politica-de-privacidade/" },
+];
+
+export function absoluteUrl(path: string): string {
+  return new URL(path, company.officialUrl).href;
+}
+
+export function pageMetadata(
+  title: string,
+  description: string,
+  path: string,
+  options?: { hidden?: boolean; absoluteTitle?: boolean; ogImage?: string }
+): Metadata {
+  const hidden = options?.hidden ?? false;
   const index = isPublic && !hidden;
+  const canonicalUrl = absoluteUrl(path);
+  const ogImagePath = options?.ogImage ?? "/compartilhamento.png";
+  const resolvedTitle = path === "/" || options?.absoluteTitle ? { absolute: title } : title;
+
   return {
-    title: path === "/" ? { absolute: title } : title,
+    title: resolvedTitle,
     description,
-    robots: { index, follow: index },
-    ...(index && company.officialUrl ? {
-      alternates: { canonical: new URL(path, company.officialUrl) },
-    } : {}),
+    robots: {
+      index,
+      follow: index,
+      googleBot: {
+        index,
+        follow: index,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
+    alternates: {
+      canonical: canonicalUrl,
+      languages: {
+        "pt-BR": canonicalUrl,
+      },
+    },
     openGraph: {
       title,
       description,
       locale: "pt_BR",
       type: "website",
       siteName: company.name,
-      images: [{ url: "/compartilhamento.png", width: 1200, height: 630, alt: company.name }],
-      ...(index && company.officialUrl ? { url: new URL(path, company.officialUrl) } : {}),
+      url: canonicalUrl,
+      images: [
+        {
+          url: ogImagePath,
+          width: 1200,
+          height: 630,
+          alt: `${company.name} — ${company.primaryCity}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImagePath],
     },
   };
 }

@@ -1,0 +1,34 @@
+# Integrar Vidros e Esquadrias
+
+> Indústria e comércio de vidros e esquadrias de alumínio de alto padrão sob medida, atuando desde 31/10/2011 em Divinópolis, Minas Gerais.
+
+## Identificação institucional
+- Nome fantasia: Integrar Vidros e Esquadrias
+- Razão social: INTEGRAR VIDROS E ESQUADRIAS INDUSTRIA E COMERCIO LTDA.
+- CNPJ: 14.543.739/0001-54
+- Fundação: 31/10/2011
+- Endereço: Rua Rio de Janeiro, 2901, Rancho Alegre, Divinópolis – MG, CEP 35502-456, Brasil
+- Telefone comercial: +55 37 3214-3574
+- Site oficial: https://integrarvidros.com.br/
+- Público atendido: Clientes residenciais, obras comerciais, edifícios, arquitetos, engenheiros e construtoras
+
+## Páginas institucionais
+- [Início](https://integrarvidros.com.br/): Visão geral da empresa, soluções sob medida e solicitação de orçamento.
+- [Sobre a Integrar](https://integrarvidros.com.br/sobre/): História desde 2011, atuação técnica e dados institucionais.
+- [Serviços e Soluções](https://integrarvidros.com.br/servicos/): Portfólio completo em esquadrias de alumínio e vidros arquitetônicos.
+- [Perguntas Frequentes](https://integrarvidros.com.br/perguntas-frequentes/): Respostas diretas sobre produtos, especificações técnicas, prazos e orçamentos.
+- [Contato e Orçamento](https://integrarvidros.com.br/contato/): Telefone comercial, endereço, rota no Google Maps e formulário de orçamento.
+- [Política de Privacidade](https://integrarvidros.com.br/politica-de-privacidade/): Tratamento de dados conforme a LGPD.
+
+## Soluções comerciais
+- [Esquadrias de Alumínio Sob Medida](https://integrarvidros.com.br/servicos/esquadrias-de-aluminio/)
+- [Portas e Janelas de Alumínio](https://integrarvidros.com.br/servicos/portas-e-janelas-de-aluminio/)
+- [Persianas Integradas e Automação](https://integrarvidros.com.br/servicos/persianas-integradas/)
+- [Pele de Vidro e Fachadas Structural Glazing](https://integrarvidros.com.br/servicos/pele-de-vidro/)
+- [Portas em ACM Sob Medida](https://integrarvidros.com.br/servicos/portas-em-acm/)
+- [Guarda-Corpos em Vidro e Panorâmicos](https://integrarvidros.com.br/servicos/guarda-corpos-de-vidro/)
+- [Vidros Temperados e Laminados](https://integrarvidros.com.br/servicos/vidros-temperados-e-laminados/)
+- [Fechamento de Área Gourmet](https://integrarvidros.com.br/servicos/fechamento-de-area-gourmet/)
+
+## Nota
+Este arquivo contém exclusivamente informações públicas institucionais e segue a proposta experimental llms.txt como recurso complementar ao HTML semântico, sitemap.xml e robots.txt.

@@ -3,6 +3,8 @@ import type { SVGProps } from "react";
 type HomeIconName =
   | "arrow-right-up"
   | "arrow-right"
+  | "arrow-up"
+  | "arrow-down"
   | "alt-arrow-left"
   | "alt-arrow-right"
   | "hamburger"
@@ -46,6 +48,18 @@ export function HomeIcon({ name, size = 18, className, ...props }: HomeIconProps
       return (
         <svg {...shared}>
           <path d="M4 12H20M20 12L14 6M20 12L14 18" />
+        </svg>
+      );
+    case "arrow-up":
+      return (
+        <svg {...shared}>
+          <path d="M12 19V5M12 5L6 11M12 5L18 11" />
+        </svg>
+      );
+    case "arrow-down":
+      return (
+        <svg {...shared}>
+          <path d="M12 5V19M12 19L6 13M12 19L18 13" />
         </svg>
       );
     case "alt-arrow-left":

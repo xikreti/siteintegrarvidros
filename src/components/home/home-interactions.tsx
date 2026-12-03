@@ -54,12 +54,13 @@ export function HomeInteractions() {
     const homeWrap = document.getElementById("home");
     const introSection = document.getElementById("intro");
     const heroImage = document.getElementById("heroImage");
+    const backToTopBtn = document.getElementById("backToTop");
 
     function updateNav() {
-      if (nav) {
-        const navThreshold = 78;
-        const onHero = homeWrap ? homeWrap.getBoundingClientRect().bottom > navThreshold : window.scrollY < 30;
+      const navThreshold = 78;
+      const onHero = homeWrap ? homeWrap.getBoundingClientRect().bottom > navThreshold : window.scrollY < 30;
 
+      if (nav) {
         if (onHero) {
           nav.classList.add("nav-on-hero", "border-transparent");
           nav.classList.remove("bg-[#f5f5f2]/85", "backdrop-blur-xl", "border-[#ccd8d2]");
@@ -67,6 +68,18 @@ export function HomeInteractions() {
           nav.classList.remove("nav-on-hero", "border-transparent");
           nav.classList.add("bg-[#f5f5f2]/85", "backdrop-blur-xl", "border-[#ccd8d2]");
         }
+      }
+
+      if (backToTopBtn) {
+        const showTop = !onHero && window.scrollY > 300;
+        backToTopBtn.classList.toggle("opacity-100", showTop);
+        backToTopBtn.classList.toggle("translate-y-0", showTop);
+        backToTopBtn.classList.toggle("pointer-events-auto", showTop);
+        backToTopBtn.classList.toggle("opacity-0", !showTop);
+        backToTopBtn.classList.toggle("translate-y-4", !showTop);
+        backToTopBtn.classList.toggle("pointer-events-none", !showTop);
+        backToTopBtn.setAttribute("aria-hidden", String(!showTop));
+        backToTopBtn.tabIndex = showTop ? 0 : -1;
       }
 
       if (introSection && heroImage && !reduceMotion) {
@@ -183,7 +196,7 @@ export function HomeInteractions() {
         gsap.from("#S0 .fly-title", { opacity: 0, y: 32, duration: 1.1, delay: 0.35, ease: "power3.out" });
         gsap.from("#S0 .fly-desc", { opacity: 0, y: 24, duration: 1.0, delay: 0.5, ease: "power3.out" });
         gsap.from("#S0 .fly-actions", { opacity: 0, y: 18, duration: 0.9, delay: 0.65, ease: "power3.out" });
-        const cueIntro = gsap.fromTo(".scrollcue", { opacity: 0 }, { opacity: 1, duration: 1, delay: 1.1 });
+        gsap.fromTo(".scrollcue", { opacity: 0 }, { opacity: 1, duration: 0.9, delay: 0.7 });
 
         const tl = gsap.timeline({
           paused: true,
@@ -193,7 +206,6 @@ export function HomeInteractions() {
         });
         tl.to("#L0", { scale: 1.18, duration: 2, ease: "none" }, 0)
           .to("#S0", { opacity: 0, y: -28, duration: 0.6, ease: "power1.in" }, 0.5)
-          .to(".scrollcue", { opacity: 0, duration: 0.3, ease: "none" }, 0.25)
           .to("#L0", { opacity: 0, duration: 0.7 }, 1.4)
           .fromTo("#L1", { opacity: 0, scale: 1.16 }, { opacity: 1, scale: 1.02, duration: 0.9, ease: "none" }, 1.3)
           .fromTo("#S1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45 }, 1.65)
@@ -286,7 +298,6 @@ export function HomeInteractions() {
 
         function advanceToNextSlide() {
           if (mode !== "auto" || userPaused || !flyInView || document.hidden) return;
-          cueIntro.kill();
           if (flyProgress) gsap.set(flyProgress, { scaleX: 0 });
 
           const nextSlide = (currentSlide + 1) % SLIDE_TIMES.length;
@@ -320,8 +331,7 @@ export function HomeInteractions() {
               .to("#S3", { opacity: 0, y: -18, duration: 0.4, ease: "power1.in" }, 0)
               .to("#L3", { opacity: 0, scale: 1.12, duration: 1.1, ease: "power2.inOut" }, 0.15)
               .to("#L0", { opacity: 1, scale: 1.04, duration: 1.25, ease: "power2.out" }, 0.1)
-              .fromTo("#S0", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }, 0.6)
-              .to(".scrollcue", { opacity: 1, duration: 0.5, ease: "power1.out" }, 0.85);
+              .fromTo("#S0", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }, 0.6);
           }
         }
 
@@ -345,7 +355,6 @@ export function HomeInteractions() {
         });
 
         function jumpToSlide(targetIdx: number) {
-          cueIntro.kill();
           stopAutoplay();
           mode = "auto";
           currentSlide = targetIdx;
@@ -465,7 +474,6 @@ export function HomeInteractions() {
             if (Math.abs(p - lastScrollProgress) < 0.0001) return;
 
             if (mode === "auto") {
-              cueIntro.kill();
               const curTl = wrapTl ? (wrapTl.progress() < 0.5 ? 1 : 0) : tl.progress();
               stopAutoplay();
               forceRenderTl(curTl);
@@ -549,7 +557,16 @@ export function HomeInteractions() {
       });
     }
 
-    /* 5. Smooth anchor scrolling */
+    /* 5. Smooth anchor scrolling + Back to top */
+    backToTopBtn?.addEventListener(
+      "click",
+      () => {
+        if (lenis) lenis.scrollTo(0, { duration: 1.4 });
+        else window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      },
+      { signal },
+    );
+
     document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
       link.addEventListener(
         "click",

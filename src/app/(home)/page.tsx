@@ -3,6 +3,7 @@ import { HomeIcon } from "@/components/home/home-icons";
 import { HomeInteractions } from "@/components/home/home-interactions";
 import { JsonLd } from "@/components/json-ld";
 import { company } from "@/content/company";
+import { BRAND_MEDIA, HOME_MEDIA } from "@/content/media";
 import { buildFaqSchema, buildGraph, buildWebPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/site";
 
@@ -63,6 +64,7 @@ export default function HomePage() {
       path: "/",
       name: homeTitle,
       description: homeDescription,
+      primaryImage: HOME_MEDIA.heroSlide1,
     }),
     buildFaqSchema(homeFaqs),
   ]);
@@ -72,7 +74,7 @@ export default function HomePage() {
       <link
         rel="preload"
         as="image"
-        href="/imagens/home/esquadrias-aluminio-alto-padrao-divinopolis.avif"
+        href={HOME_MEDIA.heroSlide1.src}
         fetchPriority="high"
       />
       <JsonLd data={homeSchema} />
@@ -109,7 +111,7 @@ export default function HomePage() {
         <nav className="mx-auto flex h-[4.875rem] w-[91.5vw] items-center justify-between" aria-label="Navegação principal">
           <a href="#home" className="interactive flex items-center gap-3" aria-label="Integrar Vidros e Esquadrias, início">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/marca.png" width={38} height={27} alt="" className="h-7 w-auto" />
+            <img src={BRAND_MEDIA.logo.src} width={38} height={27} alt="" className="h-7 w-auto" />
             <span className="flex flex-col leading-none">
               <span className="nav-brand-text text-sm font-semibold tracking-[-0.03em] text-[#090b0c] transition-colors duration-300">
                 Integrar
@@ -233,45 +235,45 @@ export default function HomePage() {
             <div className="layer" id="L0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/imagens/home/esquadrias-aluminio-alto-padrao-divinopolis.avif"
-                width={1600}
-                height={1067}
+                src={HOME_MEDIA.heroSlide1.src}
+                width={HOME_MEDIA.heroSlide1.width}
+                height={HOME_MEDIA.heroSlide1.height}
                 fetchPriority="high"
                 decoding="sync"
-                alt="Residência contemporânea com esquadrias de alumínio de alto padrão e amplos painéis de vidro"
+                alt={HOME_MEDIA.heroSlide1.alt}
               />
             </div>
             <div className="layer" id="L1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://cdn.jsdelivr.net/gh/VanhDc/aura-assets@aether-v2/aether/img/living.jpg"
-                width={1600}
-                height={1067}
+                src={HOME_MEDIA.heroSlide2.src}
+                width={HOME_MEDIA.heroSlide2.width}
+                height={HOME_MEDIA.heroSlide2.height}
                 loading="lazy"
                 decoding="async"
-                alt="Sala integrada ao jardim com portas e janelas de alumínio sob medida"
+                alt={HOME_MEDIA.heroSlide2.alt}
               />
             </div>
             <div className="layer" id="L2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://cdn.jsdelivr.net/gh/VanhDc/aura-assets@aether-v2/aether/img/void.jpg"
-                width={1600}
-                height={1067}
+                src={HOME_MEDIA.heroSlide3.src}
+                width={HOME_MEDIA.heroSlide3.width}
+                height={HOME_MEDIA.heroSlide3.height}
                 loading="lazy"
                 decoding="async"
-                alt="Arquitetura moderna integrando concreto, alumínio, guarda-corpos e luz natural"
+                alt={HOME_MEDIA.heroSlide3.alt}
               />
             </div>
             <div className="layer" id="L3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/imagens/home/fachada-vidro-esquadrias-alto-padrao.avif"
-                width={1600}
-                height={1067}
+                src={HOME_MEDIA.heroSlide4.src}
+                width={HOME_MEDIA.heroSlide4.width}
+                height={HOME_MEDIA.heroSlide4.height}
                 loading="lazy"
                 decoding="async"
-                alt="Fachada residencial iluminada ao entardecer com grandes vãos de vidro e esquadrias de alumínio"
+                alt={HOME_MEDIA.heroSlide4.alt}
               />
             </div>
 
@@ -398,10 +400,12 @@ export default function HomePage() {
               </button>
             </div>
 
-            <div className="scrollcue" aria-hidden="true">
-              <span>Rolar</span>
-              <span className="ln" />
-            </div>
+            <a href="#intro" className="interactive scrollcue" aria-label="Role para baixo para ver mais conteúdo">
+              <span>Role para baixo</span>
+              <span className="scrollcue-icon" aria-hidden="true">
+                <HomeIcon name="arrow-down" size={14} />
+              </span>
+            </a>
           </section>
         </div>
 
@@ -460,9 +464,11 @@ export default function HomePage() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/582c47fb-609c-414c-b7cb-b97a2244a442_3840w.png"
+              src={HOME_MEDIA.introBanner.src}
+              width={HOME_MEDIA.introBanner.width}
+              height={HOME_MEDIA.introBanner.height}
               loading="lazy"
-              alt="Arquitetura contemporânea com grandes painéis de vidro e esquadrias de alumínio sob medida"
+              alt={HOME_MEDIA.introBanner.alt}
               className="h-full w-full object-cover"
             />
           </div>
@@ -504,9 +510,11 @@ export default function HomePage() {
           <div className="reveal mt-20 grid min-h-[20rem] overflow-hidden rounded-2xl border border-[#ccd8d2] md:grid-cols-[1.1fr_2fr_1.1fr]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/imagens/arquitetura-1440.webp"
+              src={HOME_MEDIA.metricsLeft.src}
+              width={HOME_MEDIA.metricsLeft.width}
+              height={HOME_MEDIA.metricsLeft.height}
               loading="lazy"
-              alt="Residência contemporânea com grandes painéis de vidro e esquadrias de alumínio escuras integradas ao jardim"
+              alt={HOME_MEDIA.metricsLeft.alt}
               className="hidden h-full w-full object-cover md:block"
             />
             <div id="metrics" className="divide-y divide-[#437075]/60 bg-[#062e34] px-7 text-white sm:px-12">
@@ -542,9 +550,11 @@ export default function HomePage() {
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/c2313d4f-4e35-401a-be27-3c7609815c6c_3840w.png"
+              src={HOME_MEDIA.metricsRight.src}
+              width={HOME_MEDIA.metricsRight.width}
+              height={HOME_MEDIA.metricsRight.height}
               loading="lazy"
-              alt="Residência contemporânea com esquadrias escuras e integração arquitetônica"
+              alt={HOME_MEDIA.metricsRight.alt}
               className="h-72 w-full object-cover md:h-full"
             />
           </div>
@@ -589,9 +599,11 @@ export default function HomePage() {
             <article className="property-card sticky top-[4.875rem] h-[72vh] overflow-hidden rounded-t-2xl border border-[#4f756d]/60 bg-[#062e34] md:h-[82vh]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/imagens/home/grandes-vaos-esquadrias-aluminio.jpg"
+                src={HOME_MEDIA.placesGrandesVaos.src}
+                width={HOME_MEDIA.placesGrandesVaos.width}
+                height={HOME_MEDIA.placesGrandesVaos.height}
                 loading="lazy"
-                alt="Sala contemporânea integrada à varanda com grandes vãos envidraçados e esquadrias de alumínio sob medida"
+                alt={HOME_MEDIA.placesGrandesVaos.alt}
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#04242a]/85 via-[#062e34]/25 to-[#062e34]/20" />
@@ -615,9 +627,11 @@ export default function HomePage() {
             <article className="property-card sticky top-[9rem] mt-[8vh] h-[72vh] overflow-hidden rounded-t-2xl border border-[#4f756d]/60 bg-[#124d52] md:h-[82vh]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/imagens/home/pele-de-vidro-fachada-structural-glazing.webp"
+                src={HOME_MEDIA.placesPeleDeVidro.src}
+                width={HOME_MEDIA.placesPeleDeVidro.width}
+                height={HOME_MEDIA.placesPeleDeVidro.height}
                 loading="lazy"
-                alt="Fachada contemporânea em pele de vidro de pé-direito duplo com sistema Structural Glazing"
+                alt={HOME_MEDIA.placesPeleDeVidro.alt}
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#04242a]/85 via-[#062e34]/25 to-[#062e34]/25" />
@@ -641,9 +655,11 @@ export default function HomePage() {
             <article className="property-card sticky top-[13rem] mt-[8vh] h-[72vh] overflow-hidden rounded-t-2xl border border-[#4f756d]/60 bg-[#1a5f60] md:h-[82vh]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/imagens/home/fechamento-area-gourmet-aluminio-preto-vidro-verde.jpg"
+                src={HOME_MEDIA.placesAreaGourmet.src}
+                width={HOME_MEDIA.placesAreaGourmet.width}
+                height={HOME_MEDIA.placesAreaGourmet.height}
                 loading="lazy"
-                alt="Área gourmet contemporânea com porta de correr em esquadria de alumínio preto e vidro verde integrada à piscina"
+                alt={HOME_MEDIA.placesAreaGourmet.alt}
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#04242a]/85 via-[#062e34]/25 to-[#062e34]/20" />
@@ -690,9 +706,11 @@ export default function HomePage() {
               <span className="absolute right-7 top-4 text-7xl font-light tracking-[-0.08em] text-[#99f5e9]/20">01</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/80b9f6e6-e2db-4cf3-a7f1-55f66eb83d6c_3840w.png"
+                src={HOME_MEDIA.servicesCard1.src}
+                width={HOME_MEDIA.servicesCard1.width}
+                height={HOME_MEDIA.servicesCard1.height}
                 loading="lazy"
-                alt="Esquadrias de alumínio sob medida em ambiente contemporâneo"
+                alt={HOME_MEDIA.servicesCard1.alt}
                 className="absolute left-[12%] top-[14%] h-[52%] w-[72%] rotate-[-4deg] rounded-lg border-2 border-[#aae3d1] object-cover shadow-2xl transition-transform duration-500 group-hover:-translate-y-3 group-hover:rotate-[-6deg]"
               />
               <div className="absolute bottom-7 left-7 right-7">
@@ -755,9 +773,11 @@ export default function HomePage() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/imagens/home/portas-janelas-aluminio-persiana-integrada.jpg"
+                src={HOME_MEDIA.galleryPortasJanelas.src}
+                width={HOME_MEDIA.galleryPortasJanelas.width}
+                height={HOME_MEDIA.galleryPortasJanelas.height}
                 loading="lazy"
-                alt="Portas de correr e janelas de alumínio preto linha Suprema com persiana integrada sob medida"
+                alt={HOME_MEDIA.galleryPortasJanelas.alt}
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#04242a]/85 via-transparent to-[#062e34]/10" />
@@ -781,9 +801,11 @@ export default function HomePage() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/imagens/home/pele-de-vidro-structural-glazing-corporativo.jpg"
+                src={HOME_MEDIA.galleryPeleDeVidro.src}
+                width={HOME_MEDIA.galleryPeleDeVidro.width}
+                height={HOME_MEDIA.galleryPeleDeVidro.height}
                 loading="lazy"
-                alt="Fachada corporativa moderna em pele de vidro e Structural Glazing com vidro de controle solar"
+                alt={HOME_MEDIA.galleryPeleDeVidro.alt}
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#04242a]/85 via-transparent to-[#062e34]/10" />
@@ -807,9 +829,11 @@ export default function HomePage() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/imagens/home/porta-pivotante-acm-alto-padrao.jpg"
+                src={HOME_MEDIA.galleryPortasAcm.src}
+                width={HOME_MEDIA.galleryPortasAcm.width}
+                height={HOME_MEDIA.galleryPortasAcm.height}
                 loading="lazy"
-                alt="Porta pivotante em ACM grafite fosco de alto padrão com puxador vertical sob medida"
+                alt={HOME_MEDIA.galleryPortasAcm.alt}
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#04242a]/85 via-transparent to-[#062e34]/10" />
@@ -833,9 +857,11 @@ export default function HomePage() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/imagens/home/guarda-corpo-vidro-laminado-panoramico.jpg"
+                src={HOME_MEDIA.galleryGuardaCorpos.src}
+                width={HOME_MEDIA.galleryGuardaCorpos.width}
+                height={HOME_MEDIA.galleryGuardaCorpos.height}
                 loading="lazy"
-                alt="Guarda-corpo panorâmico em vidro laminado com perfil de alumínio embutido em varanda contemporânea"
+                alt={HOME_MEDIA.galleryGuardaCorpos.alt}
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#04242a]/85 via-transparent to-[#062e34]/10" />
@@ -952,9 +978,11 @@ export default function HomePage() {
             <article className="reveal relative flex min-h-[24rem] flex-col justify-between overflow-hidden rounded-xl border border-[#4f756d]/50 p-7 text-white">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/imagens/home/clientes-residenciais-esquadrias-alto-padrao.jpg"
+                src={HOME_MEDIA.audienceResidencial.src}
+                width={HOME_MEDIA.audienceResidencial.width}
+                height={HOME_MEDIA.audienceResidencial.height}
                 loading="lazy"
-                alt="Suíte residencial de alto padrão com porta balcão em alumínio preto, persiana integrada e vista panorâmica"
+                alt={HOME_MEDIA.audienceResidencial.alt}
                 className="absolute inset-0 h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-[#04242a]/75 via-[#04242a]/30 to-[#04242a]/80" />
@@ -1180,9 +1208,11 @@ export default function HomePage() {
             <div className="absolute bottom-[-20%] left-1/2 h-[58%] w-[120%] -translate-x-1/2 overflow-hidden rounded-[50%] border border-[#437075]/60 md:w-[88%]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/8f95761f-0366-4e93-ac1b-8537c39280b3_1600w.png"
+                src={HOME_MEDIA.closingCta.src}
+                width={HOME_MEDIA.closingCta.width}
+                height={HOME_MEDIA.closingCta.height}
                 loading="lazy"
-                alt="Residência moderna com esquadrias e vidros arquitetônicos sob céu azul"
+                alt={HOME_MEDIA.closingCta.alt}
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-[#062e34]/20" />
@@ -1270,6 +1300,18 @@ export default function HomePage() {
           INTEGRAR
         </p>
       </footer>
+
+      {/* Botão flutuante voltar ao topo */}
+      <button
+        id="backToTop"
+        type="button"
+        aria-label="Voltar ao topo"
+        aria-hidden="true"
+        tabIndex={-1}
+        className="interactive pointer-events-none fixed bottom-6 right-6 z-40 flex h-12 w-12 translate-y-4 items-center justify-center rounded-full border border-[#99f5e9]/45 bg-[#062e34]/90 text-[#99f5e9] opacity-0 shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#99f5e9] hover:bg-[#06454d] hover:text-white"
+      >
+        <HomeIcon name="arrow-up" size={20} />
+      </button>
     </>
   );
 }

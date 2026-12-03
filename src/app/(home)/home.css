@@ -175,7 +175,7 @@
   position: absolute;
   left: var(--pad);
   right: var(--pad);
-  bottom: clamp(4.25rem, 10vh, 7rem);
+  bottom: clamp(5.5rem, 11vh, 7.75rem);
   z-index: 6;
   max-width: 46rem;
   color: #ffffff;
@@ -274,8 +274,8 @@
 
 .fly-controls {
   position: absolute;
-  right: calc(var(--pad) + 3.25rem);
-  bottom: clamp(4.25rem, 10vh, 7rem);
+  right: var(--pad);
+  bottom: clamp(5.5rem, 11vh, 7.75rem);
   z-index: 8;
   display: inline-flex;
   align-items: center;
@@ -330,30 +330,55 @@
   background: var(--aqua);
 }
 
-.scrollcue {
-  position: absolute;
-  right: var(--pad);
-  bottom: 3.5vh;
-  z-index: 7;
-  color: rgba(227, 255, 247, 0.82);
-  font-size: 0.55rem;
-  letter-spacing: 0.38em;
-  text-transform: uppercase;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
+@keyframes scrollcue-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
 }
 
-.scrollcue .ln {
-  width: 1px;
-  height: 40px;
-  background: linear-gradient(var(--aqua), transparent);
+.scrollcue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  z-index: 9;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  color: rgba(227, 255, 247, 0.92);
+  font-family: var(--font);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(4, 36, 42, 0.85);
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.scrollcue:hover {
+  color: var(--aqua);
+}
+
+.scrollcue-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--aqua);
+  animation: scrollcue-bounce 1.8s ease-in-out infinite;
 }
 
 @media (max-width: 680px) {
   .fly-slide {
-    bottom: 2.5rem;
+    bottom: 4.75rem;
   }
 
   .fly-actions {
@@ -368,7 +393,9 @@
   }
 
   .scrollcue {
-    display: none;
+    bottom: 0.85rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
   }
 
   .fly-controls {
@@ -385,7 +412,10 @@
     transition: none !important;
   }
 
-  .scrollcue,
+  .scrollcue-icon {
+    animation: none;
+  }
+
   .fly-progress,
   .fly-controls {
     display: none;

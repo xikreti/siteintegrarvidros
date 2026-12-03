@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { AnalyticsScripts } from "@/components/analytics-scripts";
+import { BackToTop } from "@/components/back-to-top";
 import { JsonLd } from "@/components/json-ld";
 import { Footer, Header } from "@/components/shell";
 import { company } from "@/content/company";
+import { BRAND_MEDIA } from "@/content/media";
 import { buildGlobalGraph } from "@/lib/schema";
 import "../globals.css";
 
@@ -20,8 +22,8 @@ export const metadata: Metadata = {
   description:
     "Fabricação e instalação de esquadrias de alumínio, pele de vidro, portas em ACM e guarda-corpos. Soluções sob medida em Divinópolis/MG desde 2011.",
   icons: {
-    icon: "/icone.png",
-    apple: "/icone.png",
+    icon: BRAND_MEDIA.icon.src,
+    apple: BRAND_MEDIA.icon.src,
   },
 };
 
@@ -39,6 +41,7 @@ export default function SiteRootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <Footer />
+        <BackToTop />
       </body>
     </html>
   );

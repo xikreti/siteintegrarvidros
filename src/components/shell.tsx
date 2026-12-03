@@ -2,7 +2,6 @@ import Link from "next/link";
 import { company, formattedAddress } from "@/content/company";
 import { footerNavigation, navigation } from "@/lib/site";
 import { Brand } from "./brand";
-import { MobileNav } from "./mobile-nav";
 import { QuoteLink } from "./quote-link";
 import styles from "./shell.module.css";
 
@@ -21,7 +20,6 @@ export function Header() {
         <div className={styles.headerQuote}>
           <QuoteLink source="header" />
         </div>
-        <MobileNav items={navigation} />
       </div>
     </header>
   );

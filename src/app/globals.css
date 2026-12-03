@@ -85,4 +85,7 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
   }
+  @media (max-width: 767px) {
+    body { padding-top: calc(4.85rem + env(safe-area-inset-top, 0px)); }
+  }
 }

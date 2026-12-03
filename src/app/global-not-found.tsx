@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Footer, Header } from "@/components/shell";
+import { MobileAppChrome } from "@/components/mobile-app-chrome";
 import styles from "@/components/page.module.css";
 import { company } from "@/content/company";
 import { BRAND_MEDIA } from "@/content/media";
@@ -8,6 +9,7 @@ import "./globals.css";
 
 export const viewport: Viewport = {
   themeColor: "#06454d",
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
@@ -51,6 +53,7 @@ export default function GlobalNotFound() {
           </section>
         </main>
         <Footer />
+        <MobileAppChrome />
       </body>
     </html>
   );

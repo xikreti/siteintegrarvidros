@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { AnalyticsScripts } from "@/components/analytics-scripts";
 import { BackToTop } from "@/components/back-to-top";
 import { JsonLd } from "@/components/json-ld";
+import { MobileAppChrome } from "@/components/mobile-app-chrome";
 import { Footer, Header } from "@/components/shell";
 import { company } from "@/content/company";
 import { BRAND_MEDIA } from "@/content/media";
@@ -11,6 +12,7 @@ import "../globals.css";
 
 export const viewport: Viewport = {
   themeColor: "#06454d",
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
@@ -42,6 +44,7 @@ export default function SiteRootLayout({ children }: { children: ReactNode }) {
         </main>
         <Footer />
         <BackToTop />
+        <MobileAppChrome />
       </body>
     </html>
   );

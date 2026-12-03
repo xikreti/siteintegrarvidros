@@ -35,6 +35,15 @@
   transform: translateY(-0.2rem);
 }
 
+@media (max-width: 767px) {
+  .button {
+    right: 1rem;
+    bottom: calc(5.85rem + env(safe-area-inset-bottom, 0px));
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .button {
     transition: none;

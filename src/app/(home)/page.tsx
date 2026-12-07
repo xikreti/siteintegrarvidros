@@ -1106,9 +1106,9 @@ export default function HomePage() {
                 Seu próximo projeto começa aqui
               </p>
               <h2 className="text-5xl font-medium leading-[0.92] tracking-[-0.06em] sm:text-7xl lg:text-8xl">
-                Vamos integrar
+                Vidros e esquadrias
                 <br />
-                <span className="font-accent font-normal italic text-[#99f5e9]">luz e precisão.</span>
+                <span className="font-accent font-normal italic text-[#99f5e9]">sob medida.</span>
               </h2>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <Link

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BRAND_MEDIA } from "@/content/media";
+import { QuoteAction } from "./quote-link";
 import styles from "./mobile-top-bar.module.css";
 
 export function MobileTopBar({ hidden = false }: { hidden?: boolean }) {
@@ -15,7 +16,7 @@ export function MobileTopBar({ hidden = false }: { hidden?: boolean }) {
           </span>
         </Link>
 
-        <Link href="/contato/" className={styles.cta}>
+        <QuoteAction source="mobile_header" className={styles.cta}>
           <span className={styles.ctaLong}>Solicitar orçamento</span>
           <span className={styles.ctaShort}>Orçamento</span>
           <svg
@@ -31,7 +32,7 @@ export function MobileTopBar({ hidden = false }: { hidden?: boolean }) {
           >
             <path d="M7 17L17 7M17 7H9M17 7V15" />
           </svg>
-        </Link>
+        </QuoteAction>
       </header>
     </div>
   );

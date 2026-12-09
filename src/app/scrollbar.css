@@ -1,0 +1,30 @@
+@media (any-pointer: fine) and (forced-colors: none) {
+  @supports selector(::-webkit-scrollbar) {
+    html::-webkit-scrollbar {
+      width: 20px;
+    }
+
+    html::-webkit-scrollbar-track {
+      background: #062e34;
+      box-shadow: inset 1px 0 0 #06454d;
+    }
+
+    html::-webkit-scrollbar-thumb {
+      min-height: 120px;
+      border: 2px solid #062e34;
+      border-radius: 0;
+      background: linear-gradient(180deg, #99f5e9, #00dfd9 55%, #00859e) padding-box;
+    }
+
+    html::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #e3fff7, #00dfd9) padding-box;
+    }
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: #00dfd9 #062e34;
+      scrollbar-width: auto;
+    }
+  }
+}

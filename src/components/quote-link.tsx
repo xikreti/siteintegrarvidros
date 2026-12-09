@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { company, whatsappLink } from "@/content/company";
 import { trackEvent } from "@/lib/analytics";
 import { Icon } from "./icons";
@@ -16,14 +17,25 @@ export function QuoteLink({
   message?: string;
   source?: string;
 }) {
-  const href = whatsappLink(company.whatsapp, message);
-  const className = `button button--${variant}`;
+  return (
+    <QuoteAction className={`button button--${variant}`} message={message} source={source}>
+      <Icon name="chat" size={19} />
+      {label}
+    </QuoteAction>
+  );
+}
 
+export function QuoteAction({ children, className, message, source }: {
+  children: ReactNode;
+  className: string;
+  message?: string;
+  source: string;
+}) {
+  const href = whatsappLink(company.whatsapp, message);
   if (!href) {
     return (
       <Link href="/contato/" className={className}>
-        <Icon name="chat" size={19} />
-        {label}
+        {children}
       </Link>
     );
   }
@@ -36,8 +48,7 @@ export function QuoteLink({
       className={className}
       onClick={() => trackEvent("whatsapp_click", { source })}
     >
-      <Icon name="chat" size={19} />
-      {label}
+      {children}
     </a>
   );
 }

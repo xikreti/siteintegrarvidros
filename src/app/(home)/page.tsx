@@ -2,6 +2,7 @@ import Link from "next/link";
 import { HomeIcon } from "@/components/home/home-icons";
 import { HomeInteractions } from "@/components/home/home-interactions";
 import { JsonLd } from "@/components/json-ld";
+import { QuoteAction } from "@/components/quote-link";
 import { ServicesMenu } from "@/components/services-menu";
 import { company } from "@/content/company";
 import { BRAND_MEDIA, HOME_MEDIA } from "@/content/media";
@@ -131,15 +132,15 @@ export default function HomePage() {
           </div>
 
           <div className="hidden items-center gap-2.5 md:flex">
-            <Link
-              href="/contato/"
+            <QuoteAction
+              source="home_header"
               className="interactive group flex items-center gap-3 rounded-full bg-[#06454d] py-1.5 pl-4 pr-1.5 text-xs font-medium uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#062e34] sm:pl-5"
             >
               <span>Solicitar orçamento</span>
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#99f5e9] text-[#062e34]">
                 <HomeIcon name="arrow-right-up" size={18} className="transition-transform duration-300 group-hover:rotate-45" />
               </span>
-            </Link>
+            </QuoteAction>
           </div>
         </nav>
       </header>
@@ -211,9 +212,9 @@ export default function HomePage() {
                 sofisticação a projetos residenciais e comerciais.
               </p>
               <div className="fly-actions">
-                <a href="#contact" className="interactive fly-btn fly-btn--primary">
+                <QuoteAction source="home_hero_1" className="interactive fly-btn fly-btn--primary">
                   Solicitar orçamento
-                </a>
+                </QuoteAction>
                 <a href="#services" className="interactive fly-btn fly-btn--secondary">
                   Conheça nossas soluções
                 </a>
@@ -221,7 +222,7 @@ export default function HomePage() {
             </div>
 
             {/* Slide 2 */}
-            <div className="fly-slide" id="S1">
+            <div className="fly-slide" id="S1" inert>
               <p className="fly-eyebrow">Conforto · Design · Funcionalidade</p>
               <h2 className="fly-title">Portas e janelas de alumínio feitas para o seu projeto</h2>
               <p className="fly-desc">
@@ -229,9 +230,9 @@ export default function HomePage() {
                 ambientes com elegância e funcionalidade.
               </p>
               <div className="fly-actions">
-                <a href="#contact" className="interactive fly-btn fly-btn--primary">
+                <QuoteAction source="home_hero_2" className="interactive fly-btn fly-btn--primary">
                   Personalize seu projeto
-                </a>
+                </QuoteAction>
                 <a href="#gallery" className="interactive fly-btn fly-btn--secondary">
                   Conheça nossos produtos
                 </a>
@@ -239,7 +240,7 @@ export default function HomePage() {
             </div>
 
             {/* Slide 3 */}
-            <div className="fly-slide" id="S2">
+            <div className="fly-slide" id="S2" inert>
               <p className="fly-eyebrow">Experiência que transforma projetos</p>
               <h2 className="fly-title">Mais de 15 anos integrando vidro, alumínio e arquitetura</h2>
               <p className="fly-desc">
@@ -247,9 +248,9 @@ export default function HomePage() {
                 fabricação sob medida e instalação especializada.
               </p>
               <div className="fly-actions">
-                <a href="#contact" className="interactive fly-btn fly-btn--primary">
+                <QuoteAction source="home_hero_3" className="interactive fly-btn fly-btn--primary">
                   Solicitar orçamento
-                </a>
+                </QuoteAction>
                 <a href="#places" className="interactive fly-btn fly-btn--secondary">
                   Conheça nossas obras
                 </a>
@@ -257,7 +258,7 @@ export default function HomePage() {
             </div>
 
             {/* Slide 4 */}
-            <div className="fly-slide" id="S3">
+            <div className="fly-slide" id="S3" inert>
               <p className="fly-eyebrow">Vidros · Fachadas · Alto padrão</p>
               <h2 className="fly-title">Vidros arquitetônicos e grandes vãos sob medida</h2>
               <p className="fly-desc">
@@ -265,9 +266,9 @@ export default function HomePage() {
                 acústico e acabamento técnico de precisão.
               </p>
               <div className="fly-actions">
-                <a href="#contact" className="interactive fly-btn fly-btn--primary">
+                <QuoteAction source="home_hero_4" className="interactive fly-btn fly-btn--primary">
                   Solicitar orçamento
-                </a>
+                </QuoteAction>
                 <a href="#places" className="interactive fly-btn fly-btn--secondary">
                   Ver projetos
                 </a>
@@ -371,15 +372,15 @@ export default function HomePage() {
             </div>
 
             <div className="mt-7 flex items-center justify-center">
-              <Link
-                href="/contato/"
+              <QuoteAction
+                source="home_metrics"
                 className="interactive group flex items-center gap-4 rounded-full bg-[#06454d] py-2 pl-6 pr-2 text-xs font-medium uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#062e34]"
               >
                 Solicitar orçamento
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#99f5e9] text-[#062e34]">
                   <HomeIcon name="arrow-right-up" size={18} className="transition-transform duration-300 group-hover:rotate-45" />
                 </span>
-              </Link>
+              </QuoteAction>
             </div>
           </div>
 
@@ -962,13 +963,13 @@ export default function HomePage() {
                     Fechamento de área gourmet e portões
                   </li>
                 </ul>
-                <Link
-                  href="/contato/"
+                <QuoteAction
+                  source="home_quote_option"
                   className="interactive mt-auto flex items-center justify-between rounded-full border border-[#06454d]/30 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#06454d] transition-colors hover:bg-[#06454d] hover:text-white"
                 >
                   Solicitar orçamento
                   <HomeIcon name="arrow-right" size={18} />
-                </Link>
+                </QuoteAction>
               </article>
 
               <article className="reveal flex min-h-[29rem] flex-col rounded-2xl border border-[#437075]/50 bg-[#062e34] p-7 text-white lg:-translate-y-5">
@@ -1028,13 +1029,13 @@ export default function HomePage() {
                     Atendimento dedicado em Divinópolis e região
                   </li>
                 </ul>
-                <Link
-                  href="/contato/"
+                <QuoteAction
+                  source="home_team_option"
                   className="interactive mt-auto flex items-center justify-between rounded-full border border-[#06454d]/30 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#06454d] transition-colors hover:bg-[#06454d] hover:text-white"
                 >
                   Falar com a equipe
                   <HomeIcon name="arrow-right" size={18} />
-                </Link>
+                </QuoteAction>
               </article>
             </div>
           </div>
@@ -1111,15 +1112,15 @@ export default function HomePage() {
                 <span className="font-accent font-normal italic text-[#99f5e9]">sob medida.</span>
               </h2>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  href="/contato/"
+                <QuoteAction
+                  source="home_closing"
                   className="interactive group flex items-center gap-3 rounded-full bg-[#99f5e9] py-2 pl-6 pr-2 text-xs font-semibold uppercase tracking-wider text-[#062e34] transition-all hover:-translate-y-1 hover:bg-white"
                 >
                   Solicitar orçamento
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#062e34] text-[#99f5e9]">
                     <HomeIcon name="arrow-right-up" size={18} className="transition-transform duration-300 group-hover:rotate-45" />
                   </span>
-                </Link>
+                </QuoteAction>
                 <a
                   href={company.phoneHref}
                   className="interactive flex items-center gap-2 rounded-full border border-[#99f5e9]/45 bg-[#06454d]/60 px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md transition-all hover:-translate-y-1 hover:border-[#99f5e9]"
@@ -1194,9 +1195,9 @@ export default function HomePage() {
               <a href={company.phoneHref} className="interactive block font-medium text-[#99f5e9] hover:text-white">
                 {company.phoneDisplay}
               </a>
-              <Link href="/contato/" className="interactive block hover:text-white">
+              <QuoteAction source="home_footer" className="interactive block hover:text-white">
                 Solicitar orçamento
-              </Link>
+              </QuoteAction>
               <Link href="/perguntas-frequentes/" className="interactive block hover:text-white">
                 Perguntas frequentes
               </Link>

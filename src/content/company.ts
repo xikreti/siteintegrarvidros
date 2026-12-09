@@ -62,7 +62,7 @@ export const company: Company = {
   phone: "+55 37 3214-3574",
   phoneDisplay: "(37) 3214-3574",
   phoneHref: "tel:+553732143574",
-  whatsapp: null,
+  whatsapp: "553732143574",
   email: null,
   openingHours: null,
   socialProfiles: [],

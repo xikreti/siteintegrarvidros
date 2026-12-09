@@ -231,7 +231,7 @@ export function QuoteForm({ defaultService }: { defaultService?: string }) {
 
       <div className={styles.formActions}>
         <button type="submit" className="button button--primary" disabled={status === "submitting"}>
-          {status === "submitting" ? "Enviando..." : "Solicitar orçamento"}
+          {status === "submitting" ? "Enviando..." : formEndpoint ? "Enviar formulário" : "Preparar resumo do orçamento"}
         </button>
         <a
           href={company.phoneHref}

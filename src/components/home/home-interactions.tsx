@@ -82,12 +82,6 @@ export function HomeInteractions() {
           gsap.ticker.lagSmoothing(0);
         }
 
-        if (reduceMotion) {
-          gsap.set("#L0", { opacity: 1, scale: 1 });
-          gsap.set("#S0", { opacity: 1, y: 0 });
-          return;
-        }
-
         const flyProgress = document.getElementById("flyProgress");
         const flyPrevBtn = document.getElementById("flyPrev");
         const flyNextBtn = document.getElementById("flyNext");
@@ -108,13 +102,52 @@ export function HomeInteractions() {
 
         function setActiveSlide(activeIndex: number) {
           slideEls.forEach((el, idx) => {
-            if (el) el.classList.toggle("is-active", idx === activeIndex);
+            if (!el) return;
+            el.classList.toggle("is-active", idx === activeIndex);
+            el.inert = idx !== activeIndex;
           });
           flyDots.forEach((dot, idx) => {
             dot.classList.toggle("is-active", idx === activeIndex);
             if (idx === activeIndex) dot.setAttribute("aria-current", "true");
             else dot.removeAttribute("aria-current");
           });
+        }
+
+        function bindArrowNavigation(getActiveIndex: () => number, selectSlide: (index: number) => void) {
+          flyEl?.addEventListener("keydown", (event) => {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+            event.preventDefault();
+            const step = event.key === "ArrowRight" ? 1 : -1;
+            const index = (getActiveIndex() + step + slideEls.length) % slideEls.length;
+            if (event.target instanceof HTMLElement && event.target.closest(".fly-slide")) {
+              flyDots[index]?.focus({ preventScroll: true });
+            }
+            selectSlide(index);
+          }, { signal });
+        }
+
+        if (reduceMotion) {
+          let activeIndex = 0;
+
+          function showSlide(index: number) {
+            activeIndex = (index + slideEls.length) % slideEls.length;
+            slideEls.forEach((slide, idx) => {
+              const opacity = idx === activeIndex ? 1 : 0;
+              gsap.set(`#L${idx}`, { opacity, scale: 1 });
+              if (slide) gsap.set(slide, { opacity, y: 0 });
+            });
+            setActiveSlide(activeIndex);
+          }
+
+          flyPrevBtn?.addEventListener("click", () => showSlide(activeIndex - 1), { signal });
+          flyNextBtn?.addEventListener("click", () => showSlide(activeIndex + 1), { signal });
+          flyDots.forEach((dot, idx) => {
+            dot.addEventListener("click", () => showSlide(idx), { signal });
+          });
+          bindArrowNavigation(() => activeIndex, showSlide);
+          showSlide(0);
+          return;
         }
 
         function nearestSlideIndex(tlTime: number) {
@@ -333,40 +366,35 @@ export function HomeInteractions() {
           );
         });
 
-        flyPauseBtn?.addEventListener(
-          "click",
-          () => {
-            userPaused = !userPaused;
-            flyPauseBtn.setAttribute("aria-pressed", String(userPaused));
-            flyPauseBtn.setAttribute(
-              "aria-label",
-              userPaused ? "Retomar rotação automática" : "Pausar rotação automática",
-            );
-            flyIconPause?.classList.toggle("hidden", userPaused);
-            flyIconPlay?.classList.toggle("hidden", !userPaused);
-            if (userPaused) {
-              if (progressTween) progressTween.pause();
-            } else if (mode === "auto" && flyInView && !document.hidden) {
-              if (progressTween) progressTween.resume();
-              else runSlideCycle(nearestSlideIndex(tl.time()));
-            }
-          },
-          { signal },
-        );
+        function setAutoplayPaused(paused: boolean) {
+          userPaused = paused;
+          flyPauseBtn?.setAttribute("aria-pressed", String(paused));
+          flyPauseBtn?.setAttribute(
+            "aria-label",
+            paused ? "Retomar rotação automática" : "Pausar rotação automática",
+          );
+          flyIconPause?.classList.toggle("hidden", paused);
+          flyIconPlay?.classList.toggle("hidden", !paused);
+          if (paused) {
+            progressTween?.pause();
+            autoTween?.pause();
+            wrapTl?.pause();
+          } else if (mode === "auto" && flyInView && !document.hidden) {
+            if (autoTween) autoTween.resume();
+            else if (wrapTl) wrapTl.resume();
+            else if (progressTween) progressTween.resume();
+            else runSlideCycle(nearestSlideIndex(tl.time()));
+          }
+        }
 
-        flyEl.addEventListener(
-          "keydown",
-          (event) => {
-            if (event.key === "ArrowRight") {
-              event.preventDefault();
-              jumpToSlide((nearestSlideIndex(tl.time()) + 1) % SLIDE_TIMES.length);
-            } else if (event.key === "ArrowLeft") {
-              event.preventDefault();
-              jumpToSlide((nearestSlideIndex(tl.time()) + SLIDE_TIMES.length - 1) % SLIDE_TIMES.length);
-            }
-          },
-          { signal },
-        );
+        flyPauseBtn?.addEventListener("click", () => setAutoplayPaused(!userPaused), { signal });
+        flyEl.addEventListener("focusin", ({ target }) => {
+          if (target instanceof HTMLElement && target.matches(":focus-visible") && target.closest(".fly-slide")) {
+            setAutoplayPaused(true);
+          }
+        }, { signal });
+
+        bindArrowNavigation(() => nearestSlideIndex(tl.time()), jumpToSlide);
 
         function resumeAutoplayFromCurrent() {
           if (!flyInView || document.hidden || userPaused) return;
@@ -393,56 +421,61 @@ export function HomeInteractions() {
           }
         }
 
-        flyST = ScrollTrigger.create({
-          trigger: "#fly",
-          start: "top top",
-          end: "+=360%",
-          pin: true,
-          anticipatePin: 1,
-          onUpdate(self) {
-            const p = self.progress;
-            if (Math.abs(p - lastScrollProgress) < 0.0001) return;
+        const scrollDrivenHero = window.matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine)");
+        let heroVisibility: IntersectionObserver | null = null;
 
-            if (mode === "auto") {
-              const curTl = wrapTl ? (wrapTl.progress() < 0.5 ? 1 : 0) : tl.progress();
+        function createPinnedHero() {
+          return ScrollTrigger.create({
+            trigger: "#fly",
+            start: "top top",
+            end: "+=360%",
+            pin: true,
+            anticipatePin: 1,
+            onUpdate(self) {
+              const p = self.progress;
+              if (Math.abs(p - lastScrollProgress) < 0.0001) return;
+
+              if (mode === "auto") {
+                const curTl = wrapTl ? (wrapTl.progress() < 0.5 ? 1 : 0) : tl.progress();
+                stopAutoplay();
+                forceRenderTl(curTl);
+                anchorScroll = lastScrollProgress;
+                anchorTl = curTl;
+                mode = "scroll";
+              }
+
+              lastScrollProgress = p;
+              const mapped = mapScrollToTl(p);
+              tl.progress(mapped);
+              if (flyProgress) gsap.set(flyProgress, { scaleX: mapped });
+
+              if (idleTimer !== null) window.clearTimeout(idleTimer);
+              if (flyInView && p < 0.995) {
+                idleTimer = window.setTimeout(resumeAutoplayFromCurrent, IDLE_RESUME_MS);
+              }
+            },
+            onLeave() {
+              flyInView = false;
               stopAutoplay();
-              forceRenderTl(curTl);
-              anchorScroll = lastScrollProgress;
-              anchorTl = curTl;
               mode = "scroll";
-            }
-
-            lastScrollProgress = p;
-            const mapped = mapScrollToTl(p);
-            tl.progress(mapped);
-            if (flyProgress) gsap.set(flyProgress, { scaleX: mapped });
-
-            if (idleTimer !== null) window.clearTimeout(idleTimer);
-            if (flyInView && p < 0.995) {
-              idleTimer = window.setTimeout(resumeAutoplayFromCurrent, IDLE_RESUME_MS);
-            }
-          },
-          onLeave() {
-            flyInView = false;
-            stopAutoplay();
-            mode = "scroll";
-            anchorScroll = 0;
-            anchorTl = 0;
-            lastScrollProgress = 1;
-            forceRenderTl(1);
-            if (flyProgress) gsap.set(flyProgress, { scaleX: 1 });
-            updateNav();
-          },
-          onEnterBack() {
-            flyInView = true;
-            stopAutoplay();
-            mode = "scroll";
-            anchorScroll = 0;
-            anchorTl = 0;
-            lastScrollProgress = 1;
-            updateNav();
-          },
-        });
+              anchorScroll = 0;
+              anchorTl = 0;
+              lastScrollProgress = 1;
+              forceRenderTl(1);
+              if (flyProgress) gsap.set(flyProgress, { scaleX: 1 });
+              updateNav();
+            },
+            onEnterBack() {
+              flyInView = true;
+              stopAutoplay();
+              mode = "scroll";
+              anchorScroll = 0;
+              anchorTl = 0;
+              lastScrollProgress = 1;
+              updateNav();
+            },
+          });
+        }
 
         document.addEventListener(
           "visibilitychange",
@@ -461,18 +494,49 @@ export function HomeInteractions() {
           { signal },
         );
 
-        if (flyST.progress < 0.995) {
-          lastScrollProgress = flyST.progress;
-          if (lastScrollProgress > 0.001) {
+        function configureHeroScroll() {
+          stopAutoplay();
+          flyST?.kill();
+          flyST = null;
+          heroVisibility?.disconnect();
+          heroVisibility = null;
+          mode = "auto";
+          flyInView = true;
+          anchorScroll = 0;
+          anchorTl = 0;
+          lastScrollProgress = 0;
+
+          if (scrollDrivenHero.matches) {
+            flyST = createPinnedHero();
+            lastScrollProgress = flyST.progress;
+            if (lastScrollProgress >= 0.995) {
+              flyInView = false;
+              mode = "scroll";
+              forceRenderTl(1);
+              return;
+            }
             forceRenderTl(lastScrollProgress);
             currentSlide = nearestSlideIndex(tl.time());
+            runSlideCycle(currentSlide);
+            return;
           }
-          runSlideCycle(currentSlide);
-        } else {
+
+          currentSlide = nearestSlideIndex(tl.time());
+          forceRenderTl(SLIDE_TIMES[currentSlide] / tl.duration());
           flyInView = false;
-          mode = "scroll";
-          forceRenderTl(1);
+          heroVisibility = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting === flyInView) return;
+
+            flyInView = entry.isIntersecting;
+            if (flyInView) resumeAutoplayFromCurrent();
+            else stopAutoplay();
+          });
+          if (flyEl) heroVisibility.observe(flyEl);
         }
+
+        configureHeroScroll();
+        scrollDrivenHero.addEventListener("change", configureHeroScroll, { signal });
+        signal.addEventListener("abort", () => heroVisibility?.disconnect(), { once: true });
 
         if (document.fonts && document.fonts.ready) {
           document.fonts.ready.then(() => {

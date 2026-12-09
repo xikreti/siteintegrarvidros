@@ -9,7 +9,10 @@
     "dev": "next dev",
     "typecheck": "next typegen && tsc --noEmit",
     "build": "next build",
-    "preview": "node scripts/preview.mjs"
+    "preview": "node scripts/preview.mjs",
+    "build:cloudflare": "npm run build && node scripts/prepare-cloudflare.mjs",
+    "preview:cloudflare": "wrangler dev --local --ip 127.0.0.1",
+    "deploy:cloudflare": "wrangler deploy"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.5",
@@ -25,6 +28,7 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "wrangler": "4.172.1"
   }
 }

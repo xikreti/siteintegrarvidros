@@ -7,3 +7,4 @@
 !.env.example
 /.openai/local/
 /.openai/hosting.json
+/.wrangler/
